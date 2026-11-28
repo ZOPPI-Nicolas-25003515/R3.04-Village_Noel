@@ -1,4 +1,7 @@
 package Character;
+import Food.Food;
+import Area.Area;
+
 
 
 public abstract class Character {
@@ -98,7 +101,7 @@ public abstract class Character {
         System.out.println("Bonjour !\n");
     }
 
-    public void restore (Food food) {
+    public void restore (Food.FoodType food) {
         if (this.getHungerIndicator() == 100) {
             System.out.println("Le personnage ne peut pas avaler cet ingédient.");
             return;
@@ -116,16 +119,16 @@ public abstract class Character {
 
     @Override
     public String toString() {
-        return "Character{" +
-                "name='" + name + '\'' +
-                ", gender='" + gender + '\'' +
-                ", age=" + age +
-                ", hungerIndicator=" + hungerIndicator +
-                ", fatigueIndicator=" + fatigueIndicator +
-                ", christmasIndicator=" + christmasIndicator +
-                ", isActive=" + isActive +
-                ", isAlive=" + isAlive +
-                '}';
+        return
+                "Nom : '" + name +
+                "\nGenre : '" + gender + '\'' +
+                "\nAge : " + age +
+                "\nBarre de faim : " + hungerIndicator +
+                "\nBarre de fatigue : " + fatigueIndicator +
+                "\nJauge de magie de Noël : " + christmasIndicator +
+                "\nActif : " + isActive +
+                "\nEn vie : " + isAlive +
+                "\n";
     }
 
     

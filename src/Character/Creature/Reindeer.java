@@ -12,6 +12,6 @@ public class Reindeer extends Creature {
 
     @Override
     public String toString() {
-        return "Reindeer{" + super.toString() + "}";
+        return "Espèce : Renne\n" + super.toString();
     }
 }

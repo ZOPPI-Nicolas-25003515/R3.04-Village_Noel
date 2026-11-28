@@ -4,15 +4,15 @@ import Character.Character;
 public abstract class Creature extends Character {
 
     public Creature(String name, String gender, int age) {
-        super(name,gender,age);
+        super(name, gender, age);
     }
 
     public Creature(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
-        super(name,gender,age,fatigueIndicator,hungerIndicator,christmasIndicator);
+        super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
     @Override
     public String toString() {
-        return "Creature{" + super.toString() + "}";
+        return "Groupe : Créatures\n" + super.toString();
     }
 }
