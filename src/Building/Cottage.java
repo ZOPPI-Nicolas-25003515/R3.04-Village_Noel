@@ -1,14 +1,12 @@
 package Building;
 
-import java.util.ArrayList;
-
 public class Cottage extends Building {
 
     private Gendre genre;
 
     protected static enum Gendre {
         Men,
-        Women,
+        Women;
     }
 
     public Cottage(int area, int capacity, Cleanliness state){

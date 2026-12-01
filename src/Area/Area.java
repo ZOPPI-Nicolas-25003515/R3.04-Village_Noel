@@ -27,5 +27,12 @@ public class Area {
     public String getName() {
         return name;
     }
+
+    public void setPresent(ArrayList<Character> present) {
+        this.present = present;
+    }
+    public void setPresent(Character present){
+        this.present.add(present);
+    }
     
 }

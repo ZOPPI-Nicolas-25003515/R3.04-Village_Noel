@@ -1,7 +1,5 @@
 package Building;
 
-import java.util.ArrayList;
-
 import Area.Area;
 
 public class Building extends Area{

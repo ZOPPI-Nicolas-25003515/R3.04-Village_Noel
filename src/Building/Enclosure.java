@@ -8,4 +8,13 @@ public class Enclosure extends Building {
         super(area, capacity, state, "Enclos");
     }
 
+    public String typeCreature(){
+        ArrayList pres = new ArrayList<Character>();
+        for (int i=0; i<this.getNbPresent(); i++){
+            pres = this.getPresent();
+            
+        }
+        return "";
+    }
+
 }

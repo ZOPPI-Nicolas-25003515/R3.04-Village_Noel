@@ -1,7 +1,5 @@
 package Building;
 
-import java.util.ArrayList;
-
 public class SantaHouse extends Building {
 
     public SantaHouse(int area, Cleanliness state){
