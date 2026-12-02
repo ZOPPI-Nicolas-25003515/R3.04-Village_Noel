@@ -1,6 +1,6 @@
 package Character.Creature;
-import Character.Creature.Creature;
 import Character.Humanoid.Humanoid;
+import Area.Area;
 
 public class Lycanthrop extends Creature {
     public Lycanthrop(String name, String gender, int age) {
@@ -22,8 +22,10 @@ public class Lycanthrop extends Creature {
             this.setHungerIndicator(this.getHungerIndicator() + 50);
             this.setChristmasIndicator(this.getChristmasIndicator() + 10);
             System.out.println(this.getName() + " a dévoré " + humanoid.getName() + " !\n");
-            for (int i = 0; i < area.present.size(); ++i) {
-                if (area.present.get(i) instanceof Humanoid) area.present.get(i).setChristmasIndicator(this.getChristmasIndicator() - 50);
+            for (int i = 0; i < area.getPresent().size(); ++i) {
+                if (area.getPresent().get(i) instanceof Humanoid humanoidtest){
+                    humanoidtest.setChristmasIndicator(this.getChristmasIndicator() - 50);
+                } 
             }
         }
     }

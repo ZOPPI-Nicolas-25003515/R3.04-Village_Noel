@@ -1,6 +1,5 @@
 package Character.Humanoid;
-import Character.Humanoid.Humanoid;
-import Character.Chiller;
+import Character.Fun;
 
 public class Child extends Humanoid implements Fun {
     public Child(String name, String gender, int age) {

@@ -3,15 +3,15 @@ package Area;
 import java.util.ArrayList;
 
 public class Area {
-    private ArrayList<Character> present;
+    private ArrayList<Object> present;
     private String name;
 
     public Area(String name){
-        this.present = new ArrayList<Character>();
+        this.present = new ArrayList<Object>();
         this.name = name;
     }
 
-    public ArrayList<Character> getPresent() {
+    public ArrayList<Object> getPresent() {
         return present;
     }
     public String getStringCharacter(){
@@ -28,11 +28,11 @@ public class Area {
         return name;
     }
 
-    public void setPresent(ArrayList<Character> present) {
+    public void setPresent(ArrayList<Object> present) {
         this.present = present;
     }
     
-    public void addPresent(Character present){
+    public void addPresent(Object present){
         this.present.add(present);
     }
     

@@ -15,7 +15,7 @@ public class Enclosure extends Building {
     }
 
     @Override
-    public void addPresent(Character present){
+    public void addPresent(Object present){
         if (present.getClass().toString() == typeCreature()){
             this.getPresent().add(present);
         }        

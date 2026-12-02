@@ -1,5 +1,4 @@
 package Character.Creature;
-import Character.Creature.Creature;
 
 public class SnowMan extends Creature {
     public SnowMan(String name, String gender, int age) {

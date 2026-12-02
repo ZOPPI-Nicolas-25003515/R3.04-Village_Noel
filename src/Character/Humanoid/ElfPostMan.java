@@ -1,6 +1,8 @@
 package Character.Humanoid;
 import Character.Worker;
-import Character.Chiller;
+import Character.Fun;
+import Area.Area;
+
 
 public class ElfPostMan extends Humanoid implements Worker {
     public ElfPostMan(String name, String gender, int age) {

@@ -1,5 +1,7 @@
 package Character.Humanoid;
 import Character.Character;
+import Area.Area;
+import Building.Cottage;
 
 public class Humanoid extends Character {
 
