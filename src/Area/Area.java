@@ -1,17 +1,18 @@
 package Area;
+import Character.Character;
 
 import java.util.ArrayList;
 
 public class Area {
-    private ArrayList<Object> present;
+    private ArrayList<Character> present;
     private String name;
 
     public Area(String name){
-        this.present = new ArrayList<Object>();
+        this.present = new ArrayList<Character>();
         this.name = name;
     }
 
-    public ArrayList<Object> getPresent() {
+    public ArrayList<Character> getPresent() {
         return present;
     }
     public String getStringCharacter(){
@@ -28,11 +29,11 @@ public class Area {
         return name;
     }
 
-    public void setPresent(ArrayList<Object> present) {
+    public void setPresent(ArrayList<Character> present) {
         this.present = present;
     }
     
-    public void addPresent(Object present){
+    public void addPresent(Character present){
         this.present.add(present);
     }
     

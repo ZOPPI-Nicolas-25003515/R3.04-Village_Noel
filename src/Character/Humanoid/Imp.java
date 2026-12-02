@@ -1,4 +1,7 @@
 package Character.Humanoid;
+import Character.Fun;
+import Area.Area;
+import Prank.*;
 
 public class Imp extends Humanoid implements Fun {
     public Imp(String name, String gender, int age) {
@@ -20,9 +23,9 @@ public class Imp extends Humanoid implements Fun {
 
     public void makePrank(Prank prank, Area area) {
         System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
-        for (int i = 0; i < area.present.size(); ++i) {
-            if (area.present.get(i) instanceof Humanoid) area.present.get(i).setChristmasIndicator(this.getChristmasIndicator() + 5);
-            else area.present.get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
+        for (int i = 0; i < area.getPresent().size(); ++i) {
+            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + 5);
+            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
         }
     }
 }
