@@ -31,7 +31,8 @@ public class Area {
     public void setPresent(ArrayList<Character> present) {
         this.present = present;
     }
-    public void setPresent(Character present){
+    
+    public void addPresent(Character present){
         this.present.add(present);
     }
     

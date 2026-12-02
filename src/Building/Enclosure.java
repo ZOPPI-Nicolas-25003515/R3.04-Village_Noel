@@ -1,7 +1,5 @@
 package Building;
 
-import java.util.ArrayList;
-
 public class Enclosure extends Building {
     
     public Enclosure(int area, int capacity, Cleanliness state){
@@ -9,12 +7,17 @@ public class Enclosure extends Building {
     }
 
     public String typeCreature(){
-        ArrayList pres = new ArrayList<Character>();
+        String str = "";
         for (int i=0; i<this.getNbPresent(); i++){
-            pres = this.getPresent();
-            
+            str = this.getPresent().get(i).getClass().toString();
         }
-        return "";
+        return str;
     }
 
+    @Override
+    public void addPresent(Character present){
+        if (present.getClass().toString() == typeCreature()){
+            this.getPresent().add(present);
+        }        
+    }
 }
