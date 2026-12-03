@@ -1,7 +1,6 @@
 package Character.Humanoid;
-import Character.Worker;
 
-public class Fairy extends Humanoid implements Worker {
+public class Fairy extends Humanoid{
     public Fairy(String name, String gender, int age) {
         super(name, gender, age);
     }

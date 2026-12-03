@@ -1,7 +1,6 @@
 package Character.Humanoid;
 import Character.Fun;
 import Area.Area;
-import Prank.*;
 
 public class Imp extends Humanoid implements Fun {
     public Imp(String name, String gender, int age) {

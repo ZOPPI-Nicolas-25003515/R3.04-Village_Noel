@@ -18,8 +18,7 @@ public class Humanoid extends Character {
         return "Humanoid{" + super.toString() + "}";
     }
 
-    @Override
-    public void changeActivity (Area area) {
-        if (area instanceof Cottage) this.isActive = !isActive;
+    public void changeActivity(Area area) {
+        if (area instanceof Cottage) this.setActive(!this.getActivity());
     }
 }
