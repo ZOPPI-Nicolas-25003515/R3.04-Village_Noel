@@ -11,6 +11,8 @@ public abstract class Creature extends Character {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
+
     @Override
     public String toString() {
         return "Groupe : Créatures\n" + super.toString();

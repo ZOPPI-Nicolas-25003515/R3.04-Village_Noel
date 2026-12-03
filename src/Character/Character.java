@@ -29,6 +29,8 @@ public abstract class Character {
         this.christmasIndicator = christmasIndicator;
     }
 
+
+
     public String getName() {
         return name;
     }
@@ -60,6 +62,8 @@ public abstract class Character {
     public boolean isAlive() {
         return isAlive;
     }
+
+
 
     public void setName(String name) {
         this.name = name;
@@ -96,6 +100,8 @@ public abstract class Character {
     public void setActive(boolean active) {
         isActive = active;
     }
+
+
 
     public void makeSound () {
         System.out.println("Bonjour !\n");

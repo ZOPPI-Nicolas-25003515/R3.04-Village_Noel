@@ -16,6 +16,7 @@ public class Imp extends Humanoid implements Worker,Fun {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
     public boolean isWorking() {
         return isWorking;
     }
@@ -23,12 +24,16 @@ public class Imp extends Humanoid implements Worker,Fun {
         return isChilling;
     }
 
+
+
     public void setWorking(boolean working) {
         isWorking = working;
     }
     public void setChilling(boolean chilling) {
         isChilling = chilling;
     }
+
+
 
     @Override
     public String toString() {

@@ -16,6 +16,8 @@ public class Lycanthrop extends Creature {
         return "Espèce : Lycanthrope\n" + super.toString();
     }
 
+
+
     public void devoure(Humanoid humanoid, Area area) {
         if (this.getHungerIndicator() <= 65) {
             humanoid.setAlive(false);

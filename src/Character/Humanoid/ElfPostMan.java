@@ -12,13 +12,19 @@ public class ElfPostMan extends Humanoid implements Worker {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
+
     public boolean isWorking() {
         return isWorking;
     }
 
+
+
     public void setWorking(boolean working) {
         isWorking = working;
     }
+
+
 
     @Override
     public String toString() {

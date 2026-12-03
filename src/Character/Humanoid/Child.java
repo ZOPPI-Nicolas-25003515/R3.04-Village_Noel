@@ -13,13 +13,19 @@ public class Child extends Humanoid implements Fun {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
+
     public boolean isChilling() {
         return isChilling;
     }
 
+
+
     public void setChilling(boolean chilling) {
         isChilling = chilling;
     }
+
+
 
     @Override
     public String toString() {
