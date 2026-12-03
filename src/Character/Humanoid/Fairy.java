@@ -11,6 +11,6 @@ public class Fairy extends Humanoid implements Worker {
 
     @Override
     public String toString() {
-        return "Fairy{" + super.toString() + "}";
+        return "Espèce : Fée\n" + super.toString();
     }
 }

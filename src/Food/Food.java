@@ -1,26 +1,27 @@
+package Food;
 public class Food {
 
 
-    protected static enum FoodType {
-        BISCUITS(15),
-        HOT_CHOCOLATE(10),
-        MARSHMALLOW(10),
-        OATMEAL(30),
-        BARELY_SUGAR(15),
-        CANDIES(10);
-
-
+    public enum FoodType {
+        BISCUITS(15,"biscuit"),
+        HOT_CHOCOLATE(10,"chocolat chaud"),
+        MARSHMALLOW(10,"marshmallow"),
+        OATMEAL(30,"gruau"),
+        BARELY_SUGAR(15,"sucre d'orge"),
+        CANDIES(10,"bonbons");
 
         private final int nutritionalValue;
+        private final String name;
 
-        private Food(int nutritionalValue) {
+        private FoodType(int nutritionalValue,String name) {
             this.nutritionalValue = nutritionalValue;
+            this.name = name;
         }
 
         public int getNutritionalValue() {
             return nutritionalValue;
         }
-        
+
     }
 
 

@@ -10,8 +10,10 @@ public class Reindeer extends Creature {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
+
     @Override
     public String toString() {
-        return "Reindeer{" + super.toString() + "}";
+        return "Espèce : Renne\n" + super.toString();
     }
 }

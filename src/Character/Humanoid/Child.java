@@ -1,8 +1,10 @@
 package Character.Humanoid;
 import Character.Humanoid.Humanoid;
-import Character.Chiller;
+import Character.Fun;
 
 public class Child extends Humanoid implements Fun {
+    private boolean isChilling = false;
+
     public Child(String name, String gender, int age) {
         super(name, gender, age);
     }
@@ -11,12 +13,34 @@ public class Child extends Humanoid implements Fun {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
-    @Override
-    public String toString() {
-        return "Child{" + super.toString() + "}";
+
+
+    public boolean isChilling() {
+        return isChilling;
     }
 
-    public void haveFun() {
-        this.setChristmasIndicator(this.getChristmasIndicator() + 20);
+
+
+    public void setChilling(boolean chilling) {
+        isChilling = chilling;
     }
+
+
+
+    @Override
+    public String toString() {
+        return
+                "Espèce : Enfant visiteur\n" +
+                        "\nS'amuse : " + isChilling() +
+                        super.toString();
+    }
+
+    public void haveFun(Area area) {
+        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+    }
+
+    public void stopHavingFun() {
+        this.setChilling(false);
+    }
+
 }

@@ -1,0 +1,20 @@
+package Character.Creature;
+import Character.Creature.Creature;
+
+public class WillOWhisp extends Creature {
+
+    public WillOWhisp(String name, String gender, int age) {
+        super(name, gender, age);
+    }
+
+    public WillOWhisp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+        super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+    }
+
+
+
+    @Override
+    public String toString() {
+        return "Espèce : Feu-follet\n" + super.toString();
+    }
+}
