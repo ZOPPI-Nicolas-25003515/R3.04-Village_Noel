@@ -119,7 +119,7 @@ public abstract class Character {
         else this.hungerIndicator = hunger;
     }
 
-    public void changeActivity () {
+    public void changeActivity() {
         this.isActive = !isActive;
     }
 

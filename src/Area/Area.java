@@ -1,4 +1,5 @@
 package Area;
+import Character.Character;
 
 import java.util.ArrayList;
 

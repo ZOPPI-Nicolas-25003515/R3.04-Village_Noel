@@ -1,5 +1,7 @@
 package Character.Humanoid;
 import Character.Character;
+import Area.Area;
+import Building.Cottage;
 
 public class Humanoid extends Character {
 
@@ -16,8 +18,7 @@ public class Humanoid extends Character {
         return "Groupe : Humanoïdes\n" + super.toString();
     }
 
-    @Override
-    public void changeActivity (Area area) {
-        if (area instanceof Cottage) this.isActive = !isActive;
+    public void changeActivity(Area area) {
+        if (area instanceof Cottage) this.setActive(!this.getActivity());
     }
 }

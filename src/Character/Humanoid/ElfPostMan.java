@@ -1,5 +1,8 @@
 package Character.Humanoid;
 import Character.Worker;
+import Character.Fun;
+import Area.Area;
+
 
 public class ElfPostMan extends Humanoid implements Worker {
     private boolean isWorking = false;

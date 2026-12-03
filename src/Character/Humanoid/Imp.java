@@ -2,7 +2,7 @@ package Character.Humanoid;
 import Prank.Prank;
 import Area.Area;
 import Character.Worker;
-import  Character.Fun;
+import Character.Fun;
 
 public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;
@@ -53,9 +53,9 @@ public class Imp extends Humanoid implements Worker,Fun {
 
     public void makePrank(Prank.PrankType prank, Area area) {
         System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
-        for (int i = 0; i < area.present.size(); ++i) {
-            if (area.present.get(i) instanceof Humanoid) area.present.get(i).setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
-            else area.present.get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
+        for (int i = 0; i < area.getPresent().size(); ++i) {
+            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
+            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
         }
     }
 
