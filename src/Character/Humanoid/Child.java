@@ -1,4 +1,5 @@
 package Character.Humanoid;
+import Area.Area;
 import Character.Humanoid.Humanoid;
 import Character.Fun;
 

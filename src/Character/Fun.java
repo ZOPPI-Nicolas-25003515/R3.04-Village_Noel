@@ -1,4 +1,5 @@
 package Character;
+import Area.Area;
 
 public interface Fun {
     public void haveFun(Area area);
