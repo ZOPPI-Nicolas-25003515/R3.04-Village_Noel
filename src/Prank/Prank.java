@@ -1,23 +1,28 @@
-public static class Prank {
+package Prank;
+public class Prank {
 
-    protected static enum PrankType {
+    public enum PrankType {
         MAGIC_MILK(8, "lait magique"),
         STOCKINGS_SOUP(6, "soupe aux bas"),
         ROLLED_TOILET_PAPER(5, "papier toilette roulé"),
         DARTING_EYES(8, "yeux remuants"),
-        ZIP_LINE(6, "tyrolienne"),
-
+        ZIP_LINE(6, "tyrolienne");
 
         private final int christmasValue;
+        private final String name;
 
-
-        private Prank(int christmasValue){
+        PrankType(int christmasValue, String name){
             this.christmasValue = christmasValue;
-         }
+            this.name = name;
+        }
 
         public int getChristmasValue(){
             return christmasValue;
         }
+        public String getName() {
+            return name;
+        }
+
 
     }
 

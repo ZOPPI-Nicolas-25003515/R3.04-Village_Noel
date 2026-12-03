@@ -15,7 +15,7 @@ public class Humanoid extends Character {
 
     @Override
     public String toString() {
-        return "Humanoid{" + super.toString() + "}";
+        return "Groupe : Humanoïdes\n" + super.toString();
     }
 
     public void changeActivity(Area area) {

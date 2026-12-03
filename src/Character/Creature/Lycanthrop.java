@@ -13,8 +13,10 @@ public class Lycanthrop extends Creature {
 
     @Override
     public String toString() {
-        return "Lycanthrop{" + super.toString() + "}";
+        return "Espèce : Lycanthrope\n" + super.toString();
     }
+
+
 
     public void devoure(Humanoid humanoid, Area area) {
         if (this.getHungerIndicator() <= 65) {

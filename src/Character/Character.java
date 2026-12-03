@@ -1,4 +1,7 @@
 package Character;
+import Food.Food;
+import Area.Area;
+
 
 
 public abstract class Character {
@@ -26,64 +29,85 @@ public abstract class Character {
         this.christmasIndicator = christmasIndicator;
     }
 
+
+
     public String getName() {
         return name;
     }
+
     public String getGender() {
         return gender;
     }
+
     public int getAge() {
         return age;
     }
+
     public int getHungerIndicator() {
         return hungerIndicator;
     }
+
     public int getFatigueIndicator() {
         return fatigueIndicator;
     }
+
     public int getChristmasIndicator() {
         return christmasIndicator;
     }
+
     public boolean getActivity() {
         return this.isActive;
     }
+
     public boolean isAlive() {
         return isAlive;
     }
-    public boolean isActive() {
-        return isActive;
-    }
+
+
 
     public void setName(String name) {
         this.name = name;
     }
+
     public void setGender(String gender) {
         this.gender = gender;
     }
+
     public void setAge(int age) {
         this.age = age;
     }
+
     public void setHungerIndicator(int hungerIndicator) {
         this.hungerIndicator = hungerIndicator >= 0 ? hungerIndicator : 0;
     }
+
     public void setFatigueIndicator(int fatigueIndicator) {
         this.fatigueIndicator = fatigueIndicator >= 0 ? fatigueIndicator : 0;
     }
+
     public void setChristmasIndicator(int christmasIndicator) {
         this.christmasIndicator = christmasIndicator >= 0 ? christmasIndicator : 0;
     }
+
     public void setAlive(boolean alive) {
         isAlive = alive;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
     public void setActive(boolean active) {
         isActive = active;
     }
+
+
 
     public void makeSound () {
         System.out.println("Bonjour !\n");
     }
 
-    public void restore (Food food) {
+    public void restore (Food.FoodType food) {
         if (this.getHungerIndicator() == 100) {
             System.out.println("Le personnage ne peut pas avaler cet ingédient.");
             return;
@@ -99,17 +123,18 @@ public abstract class Character {
         this.isActive = !isActive;
     }
 
+    @Override
     public String toString() {
-        return "Character{" +
-                "name='" + name + '\'' +
-                ", gender='" + gender + '\'' +
-                ", age=" + age +
-                ", hungerIndicator=" + hungerIndicator +
-                ", fatigueIndicator=" + fatigueIndicator +
-                ", christmasIndicator=" + christmasIndicator +
-                ", isActive=" + isActive +
-                ", isAlive=" + isAlive +
-                '}';
+        return
+                "Nom : '" + name +
+                "\nGenre : '" + gender + '\'' +
+                "\nAge : " + age +
+                "\nBarre de faim : " + hungerIndicator +
+                "\nBarre de fatigue : " + fatigueIndicator +
+                "\nJauge de magie de Noël : " + christmasIndicator +
+                "\nActif : " + isActive +
+                "\nEn vie : " + isAlive +
+                "\n";
     }
 
     

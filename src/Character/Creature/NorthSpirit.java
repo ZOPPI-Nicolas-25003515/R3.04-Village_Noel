@@ -9,8 +9,10 @@ public class NorthSpirit extends Creature {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 
+
+
     @Override
     public String toString() {
-        return "NorthSpirit{" + super.toString() + "}";
+        return "Espèce : Esprit du Nord\n" + super.toString();
     }
 }

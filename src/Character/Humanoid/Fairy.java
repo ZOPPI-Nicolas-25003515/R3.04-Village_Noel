@@ -11,6 +11,6 @@ public class Fairy extends Humanoid{
 
     @Override
     public String toString() {
-        return "Fairy{" + super.toString() + "}";
+        return "Espèce : Fée\n" + super.toString();
     }
 }
