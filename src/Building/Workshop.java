@@ -4,14 +4,14 @@ import java.util.ArrayList;
 import Character.Character;
 import Character.Creature.Creature;
 
-public class Workshop extends Building {
+public class WorkShop extends Building {
     
-    public Workshop(int area, int capacity, Cleanliness state){
+    public WorkShop(int area, int capacity, Cleanliness state){
         super(area, capacity, state, "Atelier");
     }
 
 
-    
+
     @Override 
     public void addPresent(Character present){
         ArrayList<Character> temp = new ArrayList<Character>();
