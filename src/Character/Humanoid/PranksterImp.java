@@ -17,13 +17,7 @@ public class PranksterImp extends Imp{
         this.normalForm = normalForm;
     }
 
-    public void makePrank(Prank.PrankType prank, Area area) {
-        System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
-        for (int i = 0; i < area.getPresent().size(); ++i) {
-            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
-            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
-        }
-    }
+
 
     @Override
     public String toString() {
@@ -31,5 +25,11 @@ public class PranksterImp extends Imp{
                 super.toString();
     }
 
-
+    public void makePrank(Prank.PrankType prank, Area area) {
+        System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
+        for (int i = 0; i < area.getPresent().size(); ++i) {
+            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
+            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
+        }
+    }
 }
