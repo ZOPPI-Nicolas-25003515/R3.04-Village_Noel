@@ -7,8 +7,8 @@ public class Area {
     private ArrayList<Character> present;
     private String name;
 
-    public Area(String name){
-        this.present = new ArrayList<Character>();
+    public Area(String name, ArrayList<Character> list){
+        this.present = list;
         this.name = name;
     }
 

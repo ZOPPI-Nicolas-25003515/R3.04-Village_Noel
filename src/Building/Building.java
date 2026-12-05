@@ -1,6 +1,9 @@
 package Building;
 
+import java.util.ArrayList;
+
 import Area.Area;
+import Character.Character;
 
 public class Building extends Area{
     private int capacity;
@@ -15,9 +18,10 @@ public class Building extends Area{
     }
     
     public Building(int area, int capacity, Cleanliness state, String name){
-        super(name);
+        super(name, new ArrayList<Character>());
         this.state = state;
         this.nbPresent = 0;
+        this.capacity = capacity;
     }
 
     public int getCapacity() {
@@ -59,5 +63,12 @@ public class Building extends Area{
                 return "Nett                                                                                                                                                                                oyage impossible, personne(s) presente(s)";
             }
         }
+    }
+
+    @Override
+    public void addPresent(Character present){
+        ArrayList<Character> temp = this.getPresent();
+        temp.add(present);
+        this.setPresent(temp);
     }
 }

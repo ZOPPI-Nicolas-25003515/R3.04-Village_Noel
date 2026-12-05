@@ -1,5 +1,10 @@
 package Building;
 
+import java.util.ArrayList;
+
+import Character.Character;
+import Character.Creature.Creature;
+
 public class Enclosure extends Building {
     
     public Enclosure(int area, int capacity, Cleanliness state){
@@ -14,9 +19,18 @@ public class Enclosure extends Building {
         return str;
     }
 
+    @Override 
     public void addPresent(Character present){
-        if (present.getClass().toString() == typeCreature()){
-            this.addPresent(present);
-        }        
+        ArrayList<Character> temp = new ArrayList<Character>();
+        temp.add(present);
+        if (this.getNbPresent() > 0){
+            if (present.getClass().toString() == typeCreature()){
+                super.addPresent(present);
+            }      
+        } else if (temp.getFirst() instanceof Creature){
+            super.addPresent(present);
+        } else {
+            System.out.print("Le personnage n'est pas une créature.");
+        }
     }
 }
