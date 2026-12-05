@@ -16,6 +16,8 @@ public class Prank {
             this.name = name;
         }
 
+
+
         public int getChristmasValue(){
             return christmasValue;
         }
@@ -24,6 +26,10 @@ public class Prank {
         }
 
 
+
+        public String toString() {
+            return "\n" + this.getName();
+        }
     }
 
 }

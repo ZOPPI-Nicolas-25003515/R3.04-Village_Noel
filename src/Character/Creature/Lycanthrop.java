@@ -3,6 +3,7 @@ import Character.Humanoid.Humanoid;
 import Area.Area;
 
 public class Lycanthrop extends Creature {
+
     public Lycanthrop(String name, String gender, int age) {
         super(name, gender, age);
     }
@@ -13,7 +14,7 @@ public class Lycanthrop extends Creature {
 
     @Override
     public String toString() {
-        return "Espèce : Lycanthrope\n" + super.toString();
+        return "\nEspèce : Lycanthrope" + super.toString();
     }
 
 

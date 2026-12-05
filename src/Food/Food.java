@@ -18,8 +18,20 @@ public class Food {
             this.name = name;
         }
 
+
+
         public int getNutritionalValue() {
             return nutritionalValue;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+
+
+        public String toString() {
+            return "\n" + this.getName();
         }
 
     }

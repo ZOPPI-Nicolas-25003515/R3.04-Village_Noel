@@ -2,6 +2,7 @@ package Character;
 import Food.Food;
 import Area.Area;
 
+import java.util.ArrayList;
 
 
 public abstract class Character {
@@ -13,6 +14,8 @@ public abstract class Character {
     private int christmasIndicator = 100;
     private boolean isActive = false;
     private boolean isAlive = true;
+    private ArrayList<Food> inventory;
+    private int inventoryCapacity = 3;
 
     public Character(String name, String gender, int age) {
         this.name = name;
@@ -63,6 +66,18 @@ public abstract class Character {
         return isAlive;
     }
 
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public ArrayList<Food> getInventory() {
+        return inventory;
+    }
+
+    public int getInventoryCapacity() {
+        return inventoryCapacity;
+    }
+
 
 
     public void setName(String name) {
@@ -93,12 +108,12 @@ public abstract class Character {
         isAlive = alive;
     }
 
-    public boolean isActive() {
-        return isActive;
-    }
-
     public void setActive(boolean active) {
         isActive = active;
+    }
+
+    public void setInventoryCapacity(int inventoryCapacity) {
+        this.inventoryCapacity = inventoryCapacity;
     }
 
 
@@ -119,6 +134,19 @@ public abstract class Character {
         else this.hungerIndicator = hunger;
     }
 
+    public void addItem (Food food) {
+        if (this.getInventory().size() >= this.getInventoryCapacity()) this.inventory.add(food);
+        else System.out.println("\n" + this.getName() + " ne peut pas porter plus d'objets !");
+    }
+
+    public String showInventory () {
+        StringBuilder str = new StringBuilder();
+        for (Food food : this.inventory) {
+            str.append(food);
+        }
+        return str.toString();
+    }
+
     public void changeActivity() {
         this.isActive = !isActive;
     }
@@ -126,7 +154,7 @@ public abstract class Character {
     @Override
     public String toString() {
         return
-                "Nom : '" + name +
+                "\nNom : '" + name +
                 "\nGenre : '" + gender + '\'' +
                 "\nAge : " + age +
                 "\nBarre de faim : " + hungerIndicator +

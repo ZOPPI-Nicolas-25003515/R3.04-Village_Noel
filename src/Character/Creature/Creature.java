@@ -15,6 +15,6 @@ public abstract class Creature extends Character {
 
     @Override
     public String toString() {
-        return "Groupe : Créatures\n" + super.toString();
+        return "\nGroupe : Créatures" + super.toString();
     }
 }

@@ -8,20 +8,30 @@ public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;
     private boolean isChilling = false;
 
+    private PranksterImp pranksterForm;
+
     public Imp(String name, String gender, int age) {
         super(name, gender, age);
+        this.setInventoryCapacity(2);
+
     }
 
     public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+        this.setInventoryCapacity(2);
     }
 
 
     public boolean isWorking() {
         return isWorking;
     }
+
     public boolean isChilling() {
         return isChilling;
+    }
+
+    public PranksterImp getPranksterForm() {
+        return pranksterForm;
     }
 
 
@@ -35,35 +45,30 @@ public class Imp extends Humanoid implements Worker,Fun {
 
 
 
+
     @Override
     public String toString() {
-        return "Espèce : Lutin\n" +
+        return "\nEspèce : Lutin" +
                 "\nS'amuse : " + isChilling() +
                 "\nTravaille : " + isWorking() +
                 super.toString();
     }
 
+    public void transform() {
+        this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this);
+    }
+
+
     public void haveFun(Area area) {
-        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+        //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {
         this.setChilling(false);
     }
 
-    public void makePrank(Prank.PrankType prank, Area area) {
-        System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
-        for (int i = 0; i < area.getPresent().size(); ++i) {
-            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
-            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
-        }
-    }
-
     public void work(Area area) {
-        if (area instanceof WorkShop) {
-            this.setActive(true);
-        }
-
+        if (area instanceof WorkShop) this.setActive(true);
     }
 
     public void stopWork() {

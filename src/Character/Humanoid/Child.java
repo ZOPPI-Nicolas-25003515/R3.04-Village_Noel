@@ -1,4 +1,5 @@
 package Character.Humanoid;
+import Area.Area;
 import Character.Humanoid.Humanoid;
 import Character.Fun;
 
@@ -30,7 +31,7 @@ public class Child extends Humanoid implements Fun {
     @Override
     public String toString() {
         return
-                "Espèce : Enfant visiteur\n" +
+                "\nEspèce : Enfant visiteur" +
                         "\nS'amuse : " + isChilling() +
                         super.toString();
     }
