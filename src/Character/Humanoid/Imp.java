@@ -24,8 +24,13 @@ public class Imp extends Humanoid implements Worker,Fun {
     public boolean isWorking() {
         return isWorking;
     }
+
     public boolean isChilling() {
         return isChilling;
+    }
+
+    public PranksterImp getPranksterForm() {
+        return pranksterForm;
     }
 
 
@@ -59,7 +64,6 @@ public class Imp extends Humanoid implements Worker,Fun {
         if (area instanceof WorkShop) {
             this.setActive(true);
         }
-
     }
 
     public void stopWork() {
