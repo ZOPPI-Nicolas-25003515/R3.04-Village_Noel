@@ -8,6 +8,7 @@ public class Main {
         System.out.println(miguel);
         miguel.restore(Food.FoodType.BISCUITS);
         System.out.println(miguel);
+        miguel.transform();
         System.out.println(miguel.getPranksterForm());
     }
 }

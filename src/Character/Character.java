@@ -126,7 +126,7 @@ public abstract class Character {
     @Override
     public String toString() {
         return
-                "Nom : '" + name +
+                "\nNom : '" + name +
                 "\nGenre : '" + gender + '\'' +
                 "\nAge : " + age +
                 "\nBarre de faim : " + hungerIndicator +

@@ -31,7 +31,7 @@ public class Child extends Humanoid implements Fun {
     @Override
     public String toString() {
         return
-                "Espèce : Enfant visiteur\n" +
+                "\nEspèce : Enfant visiteur" +
                         "\nS'amuse : " + isChilling() +
                         super.toString();
     }

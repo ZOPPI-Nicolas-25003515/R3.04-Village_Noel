@@ -13,7 +13,7 @@ public class Lycanthrop extends Creature {
 
     @Override
     public String toString() {
-        return "Espèce : Lycanthrope\n" + super.toString();
+        return "\nEspèce : Lycanthrope" + super.toString();
     }
 
 

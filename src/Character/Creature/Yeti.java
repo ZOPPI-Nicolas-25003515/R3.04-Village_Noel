@@ -18,7 +18,7 @@ public class Yeti extends Creature{
 
     @Override
     public String toString() {
-        return "Espèce : Yéti\n" + super.toString();
+        return "\nEspèce : Yéti" + super.toString();
     }
 
     public void devoure(Character character, Area area) {

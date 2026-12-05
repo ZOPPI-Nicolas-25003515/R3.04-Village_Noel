@@ -15,6 +15,6 @@ public class WillOWhisp extends Creature {
 
     @Override
     public String toString() {
-        return "Espèce : Feu-follet\n" + super.toString();
+        return "\nEspèce : Feu-follet" + super.toString();
     }
 }

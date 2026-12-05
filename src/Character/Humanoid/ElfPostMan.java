@@ -31,15 +31,13 @@ public class ElfPostMan extends Humanoid implements Worker {
 
     @Override
     public String toString() {
-        return "Espèce : Elfe postier\n" +
+        return "\nEspèce : Elfe postier" +
                 "\nTravaille : " + isWorking() +
                 super.toString();
     }
 
     public void work(Area area) {
-        if (area instanceof Post) {
-            this.setWorking(true);
-        }
+        if (area instanceof Post) this.setWorking(true);
     }
 
     public void stopWork() {

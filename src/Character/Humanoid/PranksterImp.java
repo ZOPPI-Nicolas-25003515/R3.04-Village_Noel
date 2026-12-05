@@ -21,7 +21,7 @@ public class PranksterImp extends Imp{
 
     @Override
     public String toString() {
-        return "Evolution : Lutin farceur\n" +
+        return "\nEvolution : Lutin farceur" +
                 super.toString();
     }
 

@@ -13,6 +13,6 @@ public class NorthSpirit extends Creature {
 
     @Override
     public String toString() {
-        return "Espèce : Esprit du Nord\n" + super.toString();
+        return "\nEspèce : Esprit du Nord" + super.toString();
     }
 }
