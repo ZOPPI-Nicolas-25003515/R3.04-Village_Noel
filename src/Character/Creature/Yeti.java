@@ -8,10 +8,12 @@ public class Yeti extends Creature{
 
     public Yeti(String name, String gender, int age) {
         super(name, gender, age);
+        this.setInventoryCapacity(7);
     }
 
     public Yeti(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+        this.setInventoryCapacity(7);
     }
 
 

@@ -3,6 +3,7 @@ import Character.Humanoid.Humanoid;
 import Area.Area;
 
 public class Lycanthrop extends Creature {
+
     public Lycanthrop(String name, String gender, int age) {
         super(name, gender, age);
     }

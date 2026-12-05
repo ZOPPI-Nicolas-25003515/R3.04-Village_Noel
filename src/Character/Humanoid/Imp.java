@@ -12,10 +12,13 @@ public class Imp extends Humanoid implements Worker,Fun {
 
     public Imp(String name, String gender, int age) {
         super(name, gender, age);
+        this.setInventoryCapacity(2);
+
     }
 
     public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+        this.setInventoryCapacity(2);
     }
 
 
@@ -57,7 +60,7 @@ public class Imp extends Humanoid implements Worker,Fun {
 
 
     public void haveFun(Area area) {
-        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+        //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {

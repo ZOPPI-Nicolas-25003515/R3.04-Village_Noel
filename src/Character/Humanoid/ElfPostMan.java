@@ -9,10 +9,12 @@ public class ElfPostMan extends Humanoid implements Worker {
 
     public ElfPostMan(String name, String gender, int age) {
         super(name, gender, age);
+        this.setInventoryCapacity(2);
     }
 
     public ElfPostMan(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+        this.setInventoryCapacity(2);
     }
 
 
