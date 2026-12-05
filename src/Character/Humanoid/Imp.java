@@ -8,12 +8,16 @@ public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;
     private boolean isChilling = false;
 
+    private final PranksterImp pranksterForm;
+
     public Imp(String name, String gender, int age) {
         super(name, gender, age);
+        this.pranksterForm = new PranksterImp(name,gender,age,this);
     }
 
     public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
+        this.pranksterForm = new PranksterImp(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator,this);
     }
 
 
@@ -49,14 +53,6 @@ public class Imp extends Humanoid implements Worker,Fun {
 
     public void stopHavingFun() {
         this.setChilling(false);
-    }
-
-    public void makePrank(Prank.PrankType prank, Area area) {
-        System.out.println(this.getName() + " a fait une farce de " + prank.getClass() + " !\n");
-        for (int i = 0; i < area.getPresent().size(); ++i) {
-            if (area.getPresent().get(i) instanceof Humanoid humanoid) humanoid.setChristmasIndicator(this.getChristmasIndicator() + prank.getChristmasValue());
-            else area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 5);
-        }
     }
 
     public void work(Area area) {
