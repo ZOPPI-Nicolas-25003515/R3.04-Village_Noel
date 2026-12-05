@@ -10,7 +10,7 @@ public class Cottage extends Building {
     }
 
 
-    
+
     public Cottage(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Chalet");
     }

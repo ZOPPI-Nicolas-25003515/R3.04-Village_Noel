@@ -6,4 +6,6 @@ public class SantaHouse extends Building {
         super(area, 0, state, "Maison du père Noël");
     }
 
+    public void run() {
+    }
 }

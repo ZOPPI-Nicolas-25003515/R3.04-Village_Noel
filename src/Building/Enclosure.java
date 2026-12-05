@@ -12,7 +12,7 @@ public class Enclosure extends Building {
     }
 
 
-    
+
     public String getTypeCreature(){
         String str = "";
         for (int i=0; i<this.getNbPresent(); i++){
@@ -21,14 +21,14 @@ public class Enclosure extends Building {
         return str;
     }
 
-    @Override 
+    @Override
     public void addPresent(Character present) throws Error{
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);
         if (this.getNbPresent() > 0){
             if (present.getClass().toString() == getTypeCreature()){
                 super.addPresent(present);
-            }      
+            }
         } else if (temp.getFirst() instanceof Creature){
             super.addPresent(present);
         } else {

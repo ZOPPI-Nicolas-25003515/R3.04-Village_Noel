@@ -19,7 +19,7 @@ public class Building{
     }
     
 
-    
+
     public Building(double area, int capacity, Cleanliness state, String name){
         this.name = name;
         this.present = new ArrayList<Character>();
@@ -43,11 +43,11 @@ public class Building{
     public int getCapacity() {
         return capacity;
     }
-    
+
     public int getNbPresent() {
         return nbPresent;
     }
-    
+
     public Cleanliness getState() {
         return state;
     }
@@ -87,7 +87,7 @@ public class Building{
 
 
 
-    
+
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
             return "Etat du bâtiment: CLEAN";
