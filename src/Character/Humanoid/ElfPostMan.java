@@ -1,6 +1,6 @@
 package Character.Humanoid;
+import Building.Building;
 import Character.Worker;
-import Area.Area;
 import Building.PostOffice;
 
 
@@ -38,8 +38,8 @@ public class ElfPostMan extends Humanoid implements Worker {
                 super.toString();
     }
 
-    public void work(Area area) {
-        if (area instanceof PostOffice) this.setWorking(true);
+    public void work(Building building) {
+        if (building instanceof PostOffice) this.setWorking(true);
     }
 
     public void stopWork() {

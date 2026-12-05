@@ -38,7 +38,7 @@ public class Child extends Humanoid implements Fun {
     }
 
     public void haveFun(Area area) {
-        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+        //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {

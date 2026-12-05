@@ -1,6 +1,9 @@
 package Character.Humanoid;
+import Area.Area;
+import Character.Worker;
 
-public class Fairy extends Humanoid{
+public class Fairy extends Humanoid implements Worker {
+    private boolean isWorking = false;
     public Fairy(String name, String gender, int age) {
         super(name, gender, age);
         this.setInventoryCapacity(2);
@@ -11,8 +14,29 @@ public class Fairy extends Humanoid{
         this.setInventoryCapacity(2);
     }
 
+
+    public boolean isWorking() {
+        return isWorking;
+    }
+
+
+
+    public void setWorking(boolean working) {
+        isWorking = working;
+    }
+
     @Override
     public String toString() {
         return "\nEspèce : Fée" + super.toString();
+    }
+
+
+
+    public void work(Area area) {
+        //if (area instanceof WorkShop) this.setWorking(true);
+    }
+
+    public void stopWork() {
+        this.setWorking(false);
     }
 }
