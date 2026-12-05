@@ -2,19 +2,22 @@ package Building;
 
 public class Cottage extends Building {
 
-    private Gendre genre;
+    private Gender gender;
 
-    protected static enum Gendre {
-        Men,
-        Women;
+    protected static enum Gender {
+        Man,
+        Woman;
     }
 
     public Cottage(int area, int capacity, Cleanliness state){
         super(area, capacity, state, "Chalet");
     }
 
-    public Gendre getGenre() {
-        return genre;
+    public Gender getGender() {
+        return gender;
+    }
+
+    public void run() {
     }
 
 }

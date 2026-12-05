@@ -2,7 +2,7 @@ package Building;
 
 import java.time.LocalTime;
 
-public class ClockTower extends Building {
+public class ClockTower extends Building{
     
     private LocalTime date;
     private int christmasIndicator = 100;
@@ -18,6 +18,10 @@ public class ClockTower extends Building {
 
     public LocalTime getDate() {
         return date;
+    }
+
+    public void run() {
+
     }
 
 }

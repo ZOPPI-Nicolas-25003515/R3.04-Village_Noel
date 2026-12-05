@@ -1,12 +1,13 @@
 package Building;
-
+import Strategy.Strategy;
 import Area.Area;
 
-public class Building extends Area{
+public class Building extends Area implements Runnable{
     private int capacity;
     private int surface;
     private Cleanliness state;
     private int nbPresent;
+    private Strategy strategy;
 
     protected static enum Cleanliness {
         BAD,
@@ -49,6 +50,10 @@ public class Building extends Area{
         this.nbPresent = nbPresent;
     }
 
+    public void setStrategy(Strategy strategy) {
+        this.strategy = strategy;
+    }
+
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
             return "Etat du bâtiment: CLEAN";
@@ -60,4 +65,10 @@ public class Building extends Area{
             }
         }
     }
+
+    public void launchStrategy() {
+        strategy.execute();
+    }
+
+    public void run(){}
 }
