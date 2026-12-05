@@ -10,6 +10,8 @@ public class Workshop extends Building {
         super(area, capacity, state, "Atelier");
     }
 
+
+    
     @Override 
     public void addPresent(Character present){
         ArrayList<Character> temp = new ArrayList<Character>();

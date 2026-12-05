@@ -12,6 +12,8 @@ public class ClockTower extends Building {
         this.date = LocalTime.now();
     }
 
+
+    
     public int getChristmasIndicator() {
         return christmasIndicator;
     }

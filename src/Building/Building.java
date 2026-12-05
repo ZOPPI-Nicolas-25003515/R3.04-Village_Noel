@@ -17,6 +17,8 @@ public class Building extends Area{
         CLEAN;
     }
     
+
+    
     public Building(int area, int capacity, Cleanliness state, String name){
         super(name, new ArrayList<Character>());
         this.state = state;
@@ -24,15 +26,20 @@ public class Building extends Area{
         this.capacity = capacity;
     }
 
+
+
     public int getCapacity() {
         return capacity;
     }
+    
     public int getSurface() {
         return surface;
     }
+    
     public int getNbPresent() {
         return nbPresent;
     }
+    
     public Cleanliness getState() {
         return state;
     }
@@ -49,9 +56,13 @@ public class Building extends Area{
         return "Aucun personnage présent dans le bâtiment.";
     }
 
+
+
     public void setNbPresent(int nbPresent) {
         this.nbPresent = nbPresent;
     }
+
+
 
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
@@ -70,5 +81,6 @@ public class Building extends Area{
         ArrayList<Character> temp = this.getPresent();
         temp.add(present);
         this.setPresent(temp);
+        this.setNbPresent(getNbPresent()+1);
     }
 }

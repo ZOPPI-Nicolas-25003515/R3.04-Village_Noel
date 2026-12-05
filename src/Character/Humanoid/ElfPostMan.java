@@ -2,6 +2,7 @@ package Character.Humanoid;
 import Character.Worker;
 import Character.Fun;
 import Area.Area;
+import Building.PostOffice;
 
 
 public class ElfPostMan extends Humanoid implements Worker {
@@ -39,7 +40,7 @@ public class ElfPostMan extends Humanoid implements Worker {
     }
 
     public void work(Area area) {
-        if (area instanceof Post) this.setWorking(true);
+        if (area instanceof PostOffice) this.setWorking(true);
     }
 
     public void stopWork() {
