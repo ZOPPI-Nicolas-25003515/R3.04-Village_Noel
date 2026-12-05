@@ -39,7 +39,7 @@ public class ElfPostMan extends Humanoid implements Worker {
     }
 
     public void work(Area area) {
-        if (area instanceof Post) this.setWorking(true);
+        //if (area instanceof Post) this.setWorking(true);
     }
 
     public void stopWork() {

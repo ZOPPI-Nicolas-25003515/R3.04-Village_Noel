@@ -1,6 +1,8 @@
 package Character;
 import Food.Food;
 import Area.Area;
+import Strategy.Strategy;
+import Strategy.InventorySortStrategy;
 
 import java.util.ArrayList;
 
@@ -14,8 +16,9 @@ public abstract class Character {
     private int christmasIndicator = 100;
     private boolean isActive = false;
     private boolean isAlive = true;
-    private ArrayList<Food> inventory;
+    private ArrayList<Food.FoodType> inventory;
     private int inventoryCapacity = 3;
+    private Strategy strategy;
 
     public Character(String name, String gender, int age) {
         this.name = name;
@@ -70,7 +73,7 @@ public abstract class Character {
         return isActive;
     }
 
-    public ArrayList<Food> getInventory() {
+    public ArrayList<Food.FoodType> getInventory() {
         return inventory;
     }
 
@@ -109,14 +112,22 @@ public abstract class Character {
     }
 
     public void setActive(boolean active) {
-        isActive = active;
+        if (!(this.getFatigueIndicator() <= 5 && !this.isActive())) isActive = active;
     }
 
     public void setInventoryCapacity(int inventoryCapacity) {
         this.inventoryCapacity = inventoryCapacity;
     }
 
+    public void setStrategy(Strategy strategy) {
+        this.strategy = strategy;
+    }
 
+
+
+    public void launchStrategy() {
+        strategy.execute();
+    }
 
     public void makeSound () {
         System.out.println("Bonjour !\n");
@@ -134,21 +145,20 @@ public abstract class Character {
         else this.hungerIndicator = hunger;
     }
 
-    public void addItem (Food food) {
-        if (this.getInventory().size() >= this.getInventoryCapacity()) this.inventory.add(food);
+    public void addItem (Food.FoodType food) {
+        if (this.getInventory().size() >= this.getInventoryCapacity()) {
+            this.inventory.add(food);
+            this.setStrategy(new InventorySortStrategy(this.inventory));
+        }
         else System.out.println("\n" + this.getName() + " ne peut pas porter plus d'objets !");
     }
 
     public String showInventory () {
         StringBuilder str = new StringBuilder();
-        for (Food food : this.inventory) {
+        for (Food.FoodType food : this.inventory) {
             str.append(food);
         }
         return str.toString();
-    }
-
-    public void changeActivity() {
-        this.isActive = !isActive;
     }
 
     @Override

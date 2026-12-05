@@ -68,7 +68,7 @@ public class Imp extends Humanoid implements Worker,Fun {
     }
 
     public void work(Area area) {
-        if (area instanceof WorkShop) this.setActive(true);
+        //if (area instanceof WorkShop) this.setActive(true);
     }
 
     public void stopWork() {
