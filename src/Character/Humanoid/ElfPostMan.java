@@ -1,6 +1,5 @@
 package Character.Humanoid;
 import Character.Worker;
-import Character.Fun;
 import Area.Area;
 import Building.PostOffice;
 
