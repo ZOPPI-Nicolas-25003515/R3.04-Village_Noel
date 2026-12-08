@@ -5,9 +5,9 @@ import Error.Error;
 import Character.Character;
 
 public class Building{
-    private int capacity;
+    private int capacity = 10;
     private Cleanliness state;
-    private int nbPresent;
+    private int nbPresent = 0;
     private ArrayList<Character> present;
     private String name;
     private double area;
@@ -33,8 +33,6 @@ public class Building{
         this.name = name;
         this.present = new ArrayList<Character>();
         this.state = state;
-        this.nbPresent = 0;
-        this.capacity = 10;
         this.area = area;
     }
 
@@ -103,4 +101,11 @@ public class Building{
     public void addPresent(Character present) throws Error{
         this.present.add(present);
     }
+
+    /*
+    public void updateBuilding(Graveyard g) {
+        Strategy strategy = new RemoveDeadStrategy(this);
+        this.setStrategy();
+    }
+    */
 }

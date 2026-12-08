@@ -1,11 +1,10 @@
 package Strategy;
 import Character.Character;
-import Character.Worker;
 
-public class CheckFatigueStrategy implements Strategy{
+public class FatigueStrategy implements Strategy{
     private final Character character;
 
-    public CheckFatigueStrategy(Character character) {
+    public FatigueStrategy(Character character) {
         this.character = character;
     }
 
@@ -17,6 +16,7 @@ public class CheckFatigueStrategy implements Strategy{
             this.character.setActive(false);
             System.out.println("\n" + character.getName() + " s'est effondré de fatigue !");
         }
+        else if (!this.character.isActive()) this.character.setFatigueIndicator(this.character.getFatigueIndicator() + 5);
         return null;
     }
 }
