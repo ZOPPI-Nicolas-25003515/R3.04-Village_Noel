@@ -1,5 +1,6 @@
 package Building;
 import Strategy.Strategy;
+import Strategy.RemoveDeadStrategy;
 import Area.Area;
 
 public class Building extends Area implements Runnable{
@@ -70,5 +71,8 @@ public class Building extends Area implements Runnable{
         strategy.execute();
     }
 
-    public void run(){}
+    public void updateBuilding(Graveyard g) {
+        Strategy strategy = new RemoveDeadStrategy(this);
+        this.setStrategy();
+    }
 }
