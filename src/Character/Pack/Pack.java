@@ -9,10 +9,17 @@ public class Pack {
     private String name;
     private AlphaPair alphaPair;
     private List<Lycanthrop> lycanthrops;
+    private static int packCounter = 0;
+
+    public Pack() {
+        this.name = "Meute " + (++packCounter);
+        this.lycanthrops = new ArrayList<>();
+    }
 
     public Pack(String name) {
         this.name = name;
         this.lycanthrops = new ArrayList<>();
+        packCounter++;
     }
 
     public void displayCharacteristics() {
@@ -114,7 +121,7 @@ public class Pack {
         }
     }
 
-    public static Pack createPackFromSolitaries(String newName, List<Lycanthrop> solitaries) {
+    public static Pack createPackFromSolitaries(List<Lycanthrop> solitaries) {
         Lycanthrop male = null;
         Lycanthrop female = null;
 
@@ -129,12 +136,12 @@ public class Pack {
         }
 
         if (male != null && female != null) {
-            Pack newPack = new Pack(newName);
+            Pack newPack = new Pack();
             newPack.addLycanthrop(male);
             newPack.addLycanthrop(female);
             newPack.formAlphaPair(male);
             newPack.declareOmegas();
-            System.out.println("Nouvelle meute creee : " + newName);
+            System.out.println("Nouvelle meute creee : " + newPack.getName());
             return newPack;
         }
         return null;
