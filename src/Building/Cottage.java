@@ -16,8 +16,4 @@ public class Cottage extends Building {
     public Gender getGender() {
         return gender;
     }
-
-    public void run() {
-    }
-
 }

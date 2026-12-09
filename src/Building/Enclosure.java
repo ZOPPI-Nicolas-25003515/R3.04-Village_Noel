@@ -19,7 +19,4 @@ public class Enclosure extends Building {
             this.addPresent(present);
         }        
     }
-
-    public void run() {
-    }
 }
