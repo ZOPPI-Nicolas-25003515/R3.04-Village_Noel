@@ -6,14 +6,14 @@ import Character.Character;
 import Character.Creature.Creature;
 
 public class PostOffice extends Building {
-    
+
     public PostOffice(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Bureau de poste");
     }
 
 
-    
-    @Override 
+
+    @Override
     public void addPresent(Character present) throws Error{
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);

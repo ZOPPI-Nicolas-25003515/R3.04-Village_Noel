@@ -21,9 +21,4 @@ public class ClockTower extends Building{
     public LocalTime getDate() {
         return date;
     }
-
-    public void run() {
-
-    }
-
 }

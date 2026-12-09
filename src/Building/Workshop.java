@@ -6,14 +6,14 @@ import Character.Character;
 import Character.Creature.Creature;
 
 public class WorkShop extends Building {
-    
+
     public WorkShop(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Atelier");
     }
 
 
 
-    @Override 
+    @Override
     public void addPresent(Character present) throws Error{
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);

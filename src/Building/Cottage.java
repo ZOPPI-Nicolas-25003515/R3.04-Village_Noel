@@ -2,7 +2,7 @@ package Building;
 
 public class Cottage extends Building {
 
-    private Gender genre;
+    private Gender gender;
 
     protected static enum Gender {
         Men,
@@ -18,7 +18,7 @@ public class Cottage extends Building {
 
 
     public Gender getGender() {
-        return genre;
+        return gender;
     }
 
 }
