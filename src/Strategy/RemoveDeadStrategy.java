@@ -1,22 +1,22 @@
 package Strategy;
 import Building.Building;
 import Character.Character;
+import Building.Graveyard;
+import SantaClaus.SantaClaus;
 
-public class RemoveDeadStrategy implements Strategy{
-    private final Building building;
+public class RemoveDeadStrategy implements Strategy<Building,Void>{
     private final Graveyard graveyard;
+    private final SantaClaus santaClaus;
 
-    public RemoveDeadStrategy(Building building, Graveyard graveyard) {
-        this.building = building;
+    public RemoveDeadStrategy(Graveyard graveyard, SantaClaus santaClaus) {
         this.graveyard = graveyard;
+        this.santaClaus = santaClaus;
     }
 
 
-
-    @Override
-    public Void execute() {
+    public Void execute(Building building) {
         for (int i = 0; i < building.getPresent().size(); ++i) {
-            if(!building.getPresent().get(i).isAlive()) move(building.getPresent().get(i),graveyard);
+            if(!building.getPresent().get(i).isAlive()) santaClaus.moveCharacter(building.getPresent().get(i),building,graveyard);
         }
         return null;
     }

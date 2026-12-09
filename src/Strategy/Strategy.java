@@ -1,5 +1,5 @@
 package Strategy;
 
-public interface Strategy<R> {
-    R execute();
+public interface Strategy<T,R> {
+    R execute(T param);
 }
