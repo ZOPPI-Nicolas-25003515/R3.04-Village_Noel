@@ -4,17 +4,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import Food.Food;
 
-public class InventorySortStrategy implements Strategy{
+public class InventorySortStrategy implements Strategy<ArrayList<Food.FoodType>,Void>{
     InventorySortStrategy st;
-    private final ArrayList<Food.FoodType> s;
 
-    public InventorySortStrategy(ArrayList<Food.FoodType> s) {
-        this.s = s;
-    }
-
-
-
-    public Void execute() {
+    public Void execute(ArrayList<Food.FoodType> s) {
         Comparator<Integer> comp = (a, b) -> Integer.compare(b, a);
 
         int n = s.size();
@@ -37,10 +30,10 @@ public class InventorySortStrategy implements Strategy{
             }
         }
 
-        st = new InventorySortStrategy(l);
-        st.execute();
-        st = new InventorySortStrategy(g);
-        st.execute();
+        st = new InventorySortStrategy();
+        st.execute(l);
+        st = new InventorySortStrategy();
+        st.execute(g);
 
         while (!g.isEmpty()) {
             s.addFirst(g.removeLast());
