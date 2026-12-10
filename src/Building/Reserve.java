@@ -8,7 +8,7 @@ public class Reserve extends Building {
 
 
 
-    public Reserve(int area, int capacity, Cleanliness state){
+    public Reserve(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Réserve");
         this.stock = 100;
     }

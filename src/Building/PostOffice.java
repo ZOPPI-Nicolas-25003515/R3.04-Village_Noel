@@ -6,7 +6,7 @@ import Character.Creature.Creature;
 
 public class PostOffice extends Building {
     
-    public PostOffice(int area, int capacity, Cleanliness state){
+    public PostOffice(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Bureau de poste");
     }
 

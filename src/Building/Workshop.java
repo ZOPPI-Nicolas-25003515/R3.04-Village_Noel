@@ -6,7 +6,7 @@ import Character.Creature.Creature;
 
 public class WorkShop extends Building {
     
-    public WorkShop(int area, int capacity, Cleanliness state){
+    public WorkShop(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Atelier");
     }
 

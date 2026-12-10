@@ -7,13 +7,13 @@ import Character.Creature.Creature;
 
 public class Enclosure extends Building {
     
-    public Enclosure(int area, int capacity, Cleanliness state){
+    public Enclosure(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Enclos");
     }
 
 
     
-    public String typeCreature(){
+    public String getTypeCreature(){
         String str = "";
         for (int i=0; i<this.getNbPresent(); i++){
             str = this.getPresent().get(i).getClass().toString();
@@ -26,7 +26,7 @@ public class Enclosure extends Building {
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);
         if (this.getNbPresent() > 0){
-            if (present.getClass().toString() == typeCreature()){
+            if (present.getClass().toString() == getTypeCreature()){
                 super.addPresent(present);
             }      
         } else if (temp.getFirst() instanceof Creature){
