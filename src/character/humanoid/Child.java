@@ -1,4 +1,6 @@
-package Character.Humanoid;
+package character.humanoid;
+import building.Building;
+import character.Fun;
 import Area.Area;
 import Character.Fun;
 import Building.ToyShop;
@@ -37,8 +39,8 @@ public class Child extends Humanoid implements Fun {
                         super.toString();
     }
 
-    public void haveFun(Area area) {
-        //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+    public void haveFun(Building building) {
+        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {

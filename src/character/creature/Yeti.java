@@ -1,7 +1,8 @@
-package Character.Creature;
+package character.creature;
 
-import Area.Area;
 import Character.Character;
+import building.Building;
+import character.Character;
 
 public class Yeti extends Creature{
 
@@ -22,15 +23,15 @@ public class Yeti extends Creature{
         return "\nEspèce : Yéti" + super.toString();
     }
 
-    public void devoure(Character character, Area area) {
+    public void devoure(Character character, Building building) {
         if (this.getHungerIndicator() <= 65) {
             character.setAlive(false);
             this.setHungerIndicator(this.getHungerIndicator() + 50);
             this.setChristmasIndicator(this.getChristmasIndicator() + 10);
             System.out.println(this.getName() + " a dévoré " + character.getName() + " !\n");
-            for (int i = 0; i < area.getPresent().size(); ++i) {
-                if (!(area.getPresent().get(i) instanceof Yeti)){
-                    area.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 50);
+            for (int i = 0; i < building.getPresent().size(); ++i) {
+                if (!(building.getPresent().get(i) instanceof Yeti)){
+                    building.getPresent().get(i).setChristmasIndicator(this.getChristmasIndicator() - 50);
                 }
             }
         }

@@ -1,8 +1,7 @@
-package Character.Humanoid;
+package character.humanoid;
 
-import Area.Area;
-import Building.Building;
-import Prank.Prank;
+import building.Building;
+import prank.Prank;
 
 public class PranksterImp extends Imp{
 
@@ -31,6 +30,7 @@ public class PranksterImp extends Imp{
         return "\nEvolution : Lutin farceur" +
                 super.toString();
     }
+
 
     public void makePrank(Building building) {
         System.out.println(this.getName() + " a fait une farce de " + this.getFavoritePrank().getClass() + " !\n");

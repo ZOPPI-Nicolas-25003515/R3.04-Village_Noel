@@ -1,4 +1,4 @@
-package Character.Creature;
+package character.creature;
 
 public class NorthSpirit extends Creature {
     public NorthSpirit(String name, String gender, int age) {

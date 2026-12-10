@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 import Error.Error;
 import java.util.ArrayList;

@@ -1,17 +1,15 @@
-package strategy;
+package algorithms;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import food.Food;
 
-public class InventorySortStrategy implements Strategy<ArrayList<Food.FoodType>,Void>{
-    InventorySortStrategy st;
-
-    public Void execute(ArrayList<Food.FoodType> s) {
+public class InventorySort {
+    public static void execute(ArrayList<Food.FoodType> s) {
         Comparator<Integer> comp = (a, b) -> Integer.compare(b, a);
 
         int n = s.size();
-        if (n < 2) return null;
+        if (n < 2) return;
 
         int pivot = s.getFirst().getNutritionalValue();
         ArrayList<Food.FoodType> l = new ArrayList<Food.FoodType>();
@@ -30,10 +28,8 @@ public class InventorySortStrategy implements Strategy<ArrayList<Food.FoodType>,
             }
         }
 
-        st = new InventorySortStrategy();
-        st.execute(l);
-        st = new InventorySortStrategy();
-        st.execute(g);
+        execute(l);
+        execute(g);
 
         while (!g.isEmpty()) {
             s.addFirst(g.removeLast());
@@ -46,6 +42,5 @@ public class InventorySortStrategy implements Strategy<ArrayList<Food.FoodType>,
         while (!l.isEmpty()) {
             s.addFirst(l.removeLast());
         }
-        return null;
     }
 }

@@ -1,7 +1,7 @@
-package Character.Humanoid;
-import Character.Character;
-import Area.Area;
-import Building.Cottage;
+package character.humanoid;
+import building.Building;
+import character.Character;
+import building.Cottage;
 
 public class Humanoid extends Character {
 
@@ -18,7 +18,7 @@ public class Humanoid extends Character {
         return "\nGroupe : Humanoïdes" + super.toString();
     }
 
-    public void changeActivity(Area area) {
-        if (area instanceof Cottage) this.setActive(!this.getActivity());
+    public void changeActivity(Building building) {
+        if (building instanceof Cottage) this.setActive(!this.getActivity());
     }
 }

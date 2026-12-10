@@ -3,6 +3,12 @@ import Area.Area;
 import Character.Worker;
 import Character.Fun;
 import Building.WorkShop;
+import building.Building;
+import prank.Prank;
+import character.Worker;
+import character.Fun;
+
+import java.util.Random;
 
 public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;
@@ -59,10 +65,6 @@ public class Imp extends Humanoid implements Worker,Fun {
                 super.toString();
     }
 
-    public void transform() {
-        this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this.getFavoritePrank(),this);
-    }
-
 
 
     public void setPranksterForm(PranksterImp pranksterForm) {
@@ -71,7 +73,7 @@ public class Imp extends Humanoid implements Worker,Fun {
 
 
 
-    public void haveFun(Area area) {
+    public void haveFun(Building building) {
         //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 
@@ -79,11 +81,24 @@ public class Imp extends Humanoid implements Worker,Fun {
         this.setChilling(false);
     }
 
-    public void work(Area area) {
-        //if (area instanceof WorkShop) this.setActive(true);
+    public void work(Building building) {
+        if (area instanceof WorkShop) this.setActive(true);
     }
 
     public void stopWork() {
         this.setWorking(false);
+    }
+
+    public void triggerTransform() {
+        Random rand = new Random();
+        int random;
+        if (this.getPranksterForm() != null ) {
+            random = rand.nextInt(1,2);
+            if (random == 1) this.setPranksterForm(null);
+        }
+        else {
+            random = rand.nextInt(1,12);
+            if (random == 1) this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this.getFavoritePrank(),this);
+        }
     }
 }

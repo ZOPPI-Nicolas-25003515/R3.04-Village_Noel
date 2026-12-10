@@ -1,13 +1,18 @@
-package Building;
+package building;
 
 public class Graveyard extends Building{
-    int capactity = 50;
-    double surface = 50.0;
+    int capacity = 50;
+    int surface = 50;
 
-    public Graveyard(int area,int capacity,Cleanliness state){
-        super(area,capacity,state, "Cimetière");
+    public Graveyard(String name, int capacity, int surface, Cleanliness state) {
+        super(name, capacity, surface, state);
     }
-/*
+
+    public Graveyard(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+        super(name, capacity, surface, state, isOpen);
+    }
+
+    /*
     public Graveyard(int area,Cleanliness state){
         super(area,state, "Cimetière");
     }

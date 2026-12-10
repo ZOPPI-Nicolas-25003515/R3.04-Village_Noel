@@ -1,13 +1,9 @@
-package Character;
-import Food.Food;
-import Area.Area;
-import Strategy.Strategy;
-import Strategy.InventorySortStrategy;
-import Strategy.HungerStrategy;
-import Strategy.FatigueStrategy;
-import java.util.Random;
+package character;
+import algorithms.InventorySort;
+import food.Food;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 
 public abstract class Character {
@@ -16,7 +12,7 @@ public abstract class Character {
     private int age;
     private int hungerIndicator = 100;
     private int fatigueIndicator = 100;
-    private int christmasIndicator = 50;
+    private int christmasIndicator = 25;
     private boolean isActive = false;
     private boolean isAlive = true;
     private ArrayList<Food.FoodType> inventory;
@@ -123,6 +119,8 @@ public abstract class Character {
 
 
 
+
+
     public void makeSound () {
         System.out.println("Bonjour !\n");
     }
@@ -140,7 +138,10 @@ public abstract class Character {
     }
 
     public void addItem (Food.FoodType food) {
-        if (this.getInventory().size() >= this.getInventoryCapacity()) this.inventory.add(food);
+        if (this.getInventory().size() >= this.getInventoryCapacity()) {
+            this.inventory.add(food);
+            InventorySort.execute(this.inventory);
+        }
         else System.out.println("\n" + this.getName() + " ne peut pas porter plus d'objets !");
     }
 
@@ -152,13 +153,59 @@ public abstract class Character {
         return str.toString();
     }
 
+
+
+    public void triggerFatigue() {
+        Random rand = new Random();
+        int random;
+        if (this.getFatigueIndicator() == 0) {
+            this.setActive(false);
+            this.setChristmasIndicator(this.getChristmasIndicator() - 15);
+            System.out.println("\n" + this.getName() + " s'est effondré de fatigue !");
+        }
+        else if (!this.isActive()) {
+            random = rand.nextInt(1,2);
+            if (random == 2) {
+                random = rand.nextInt(5, 10);
+                this.setFatigueIndicator(this.getFatigueIndicator() + random);
+            }
+        }
+        else {
+            random = rand.nextInt(1,3);
+            if (random == 3) {
+                random = rand.nextInt(1, 5);
+                this.setFatigueIndicator(this.getFatigueIndicator() - random);
+            }
+        }
+    }
+
+
+
+    public void triggerHunger() {
+        Random rand = new Random();
+        int random;
+        if (this.getHungerIndicator() <= 20 && this.getHungerIndicator() > 1 && this.isActive()) {
+            if (!this.getInventory().isEmpty()) this.restore(this.getInventory().getFirst());
+        }
+        else if (this.getHungerIndicator() == 0) {
+            this.setAlive(false);
+            System.out.println("\n" + this.getName() + " est mort de faim !");
+        }
+        else {
+            random = rand.nextInt(1,3);
+            if (random == 3) {
+                random = rand.nextInt(3,8);
+                this.setHungerIndicator(this.getHungerIndicator() - random);
+            }
+
+        }
+    }
+
+
+
     public void updateCharacter() {
-        Strategy st = new HungerStrategy();
-        this.setStrategy(st);
-        this.launchStrategy(this);
-        st = new FatigueStrategy();
-        this.setStrategy(st);
-        this.launchStrategy(this);
+        this.triggerHunger();
+        this.triggerFatigue();
     }
 
     @Override

@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 import java.time.LocalTime;
 
@@ -13,7 +13,7 @@ public class ClockTower extends Building{
     }
 
 
-    
+
     public int getChristmasIndicator() {
         return christmasIndicator;
     }

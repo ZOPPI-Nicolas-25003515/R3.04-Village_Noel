@@ -1,10 +1,10 @@
-package Building;
+package building;
 
 public class Cottage extends Building {
 
     private Gender gender;
 
-    protected static enum Gender {
+    enum Gender {
         Men,
         Women;
     }

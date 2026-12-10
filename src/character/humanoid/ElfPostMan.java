@@ -1,4 +1,6 @@
-package Character.Humanoid;
+package character.humanoid;
+import building.Building;
+import character.Worker;
 import Building.Building;
 import Character.Worker;
 import Building.PostOffice;

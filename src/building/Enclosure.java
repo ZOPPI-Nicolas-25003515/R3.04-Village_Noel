@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 import java.util.ArrayList;
 import Error.Error;
@@ -6,7 +6,7 @@ import Character.Character;
 import Character.Creature.Creature;
 
 public class Enclosure extends Building {
-    
+
     public Enclosure(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Enclos");
     }
