@@ -1,5 +1,11 @@
 package Character;
 import Food.Food;
+import Area.Area;
+import Strategy.Strategy;
+import Strategy.InventorySortStrategy;
+import Strategy.HungerStrategy;
+import Strategy.FatigueStrategy;
+import java.util.Random;
 
 import java.util.ArrayList;
 
@@ -10,7 +16,7 @@ public abstract class Character {
     private int age;
     private int hungerIndicator = 100;
     private int fatigueIndicator = 100;
-    private int christmasIndicator = 100;
+    private int christmasIndicator = 50;
     private boolean isActive = false;
     private boolean isAlive = true;
     private ArrayList<Food.FoodType> inventory;
@@ -146,11 +152,20 @@ public abstract class Character {
         return str.toString();
     }
 
+    public void updateCharacter() {
+        Strategy st = new HungerStrategy();
+        this.setStrategy(st);
+        this.launchStrategy(this);
+        st = new FatigueStrategy();
+        this.setStrategy(st);
+        this.launchStrategy(this);
+    }
+
     @Override
     public String toString() {
         return
-                "\nNom : '" + name +
-                "\nGenre : '" + gender + '\'' +
+                "\nNom : " + name +
+                "\nGenre : " + gender +
                 "\nAge : " + age +
                 "\nBarre de faim : " + hungerIndicator +
                 "\nBarre de fatigue : " + fatigueIndicator +

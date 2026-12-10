@@ -7,19 +7,22 @@ import Building.WorkShop;
 public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;
     private boolean isChilling = false;
+    private Prank.PrankType favoritePrank;
 
     private PranksterImp pranksterForm;
 
-    public Imp(String name, String gender, int age) {
+    public Imp(String name, String gender, int age, Prank.PrankType favoritePrank) {
         super(name, gender, age);
         this.setInventoryCapacity(2);
-
+        this.favoritePrank = favoritePrank;
     }
 
-    public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator, Prank.PrankType favoritePrank) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
         this.setInventoryCapacity(2);
+        this.favoritePrank = favoritePrank;
     }
+
 
 
     public boolean isWorking() {
@@ -34,6 +37,10 @@ public class Imp extends Humanoid implements Worker,Fun {
         return pranksterForm;
     }
 
+    public Prank.PrankType getFavoritePrank() {
+        return favoritePrank;
+    }
+
 
 
     public void setWorking(boolean working) {
@@ -42,9 +49,7 @@ public class Imp extends Humanoid implements Worker,Fun {
     public void setChilling(boolean chilling) {
         isChilling = chilling;
     }
-
-
-
+    public void setFavoritePrank(Prank.PrankType favoritePrank) { this.favoritePrank = favoritePrank;}
 
     @Override
     public String toString() {
@@ -55,8 +60,15 @@ public class Imp extends Humanoid implements Worker,Fun {
     }
 
     public void transform() {
-        this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this);
+        this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this.getFavoritePrank(),this);
     }
+
+
+
+    public void setPranksterForm(PranksterImp pranksterForm) {
+        this.pranksterForm = pranksterForm;
+    }
+
 
 
     public void haveFun(Area area) {

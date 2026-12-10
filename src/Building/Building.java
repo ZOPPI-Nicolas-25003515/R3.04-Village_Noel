@@ -17,7 +17,7 @@ public class Building{
         GOOD,
         CLEAN;
     }
-    
+
 
 
     public Building(double area, int capacity, Cleanliness state, String name){
@@ -93,7 +93,7 @@ public class Building{
             if (nbPresent == 0){
                 return "Netoyage fini" + '\n' + "Etat du batiment: CLEAN";
             }else{
-                return "Nett                                                                                                                                                                                oyage impossible, personne(s) presente(s)";
+                return "Nettoyage impossible, personne(s) presente(s)";
             }
         }
     }
