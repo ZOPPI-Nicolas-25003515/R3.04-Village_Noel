@@ -7,6 +7,12 @@ import Character.Creature.Creature;
 
 public class WorkShop extends Building {
     
+    /**
+     * Constructeur de WorkShop.
+     * @param area : double représente la surface du bâtiment.
+     * @param capacity : integer qui représente la capacité maximun du bâtiment.
+     * @param state : Cleanliness (BAD, GOOD or CLEAN) définissant la propreté du bâtiment.
+     */
     public WorkShop(double area, int capacity, Cleanliness state){
         super(area, capacity, state, "Atelier");
     }
@@ -14,6 +20,11 @@ public class WorkShop extends Building {
 
 
     @Override 
+    /**
+     * Ajoute un personnage dans le bâtiment si cela est possible.
+     * @param present Personnage de type Character.
+     * @throws Error renvoie une erreur si il n'y a plus assez de place dans le bâtiment ou si le personnage est une creature.
+     */
     public void addPresent(Character present) throws Error{
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);
