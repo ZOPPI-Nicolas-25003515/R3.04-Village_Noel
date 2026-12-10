@@ -1,5 +1,6 @@
 package Building;
 
+import Error.Error;
 import Character.Character;
 
 public class Reserve extends Building {
@@ -28,7 +29,7 @@ public class Reserve extends Building {
 
 
     @Override 
-    public void addPresent(Character present){
-        System.out.print("Aucun personnage ne peut rentrer dans la réserve.");
+    public void addPresent(Character present) throws Error{
+        throw new Error("Aucun personnage ne peut rentrer dans la réserve.");
     }
 }

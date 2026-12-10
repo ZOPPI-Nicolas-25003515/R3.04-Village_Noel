@@ -1,7 +1,7 @@
 package Building;
 
 import java.util.ArrayList;
-
+import Error.Error;
 import Character.Character;
 import Character.Creature.Creature;
 
@@ -22,7 +22,7 @@ public class Enclosure extends Building {
     }
 
     @Override 
-    public void addPresent(Character present){
+    public void addPresent(Character present) throws Error{
         ArrayList<Character> temp = new ArrayList<Character>();
         temp.add(present);
         if (this.getNbPresent() > 0){
@@ -32,7 +32,7 @@ public class Enclosure extends Building {
         } else if (temp.getFirst() instanceof Creature){
             super.addPresent(present);
         } else {
-            System.out.print("Le personnage n'est pas une créature.");
+            throw new Error("Le personnage n'est pas une créature.");
         }
     }
 }

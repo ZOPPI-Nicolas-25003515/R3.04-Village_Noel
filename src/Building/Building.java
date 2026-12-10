@@ -1,7 +1,7 @@
 package Building;
 
 import java.util.ArrayList;
-
+import Error.Error;
 import Character.Character;
 
 public class Building{
@@ -100,7 +100,7 @@ public class Building{
         }
     }
 
-    public void addPresent(Character present){
+    public void addPresent(Character present) throws Error{
         this.present.add(present);
     }
 }
