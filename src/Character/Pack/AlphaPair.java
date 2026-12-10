@@ -1,6 +1,8 @@
 package Character.Pack;
 
 import Character.Creature.Lycanthrop;
+import java.util.ArrayList;
+import java.util.List;
 
 public class AlphaPair {
 
@@ -16,23 +18,34 @@ public class AlphaPair {
         System.out.println(toString());
     }
 
-    public void reproduce(Pack pack) {
-        if (pack == null || male == null || female == null) {
-            return;
+    public List<Lycanthrop> reproduce(Pack pack) {
+        List<Lycanthrop> offspring = new ArrayList<>();
+        if (pack == null || male == null || female == null || !male.isAlive() || !female.isAlive()) {
+            return offspring;
         }
+
+        boolean hasGamma = false;
+        for (Lycanthrop member : pack.getLycanthrops()) {
+            if (member.getRank() == Lycanthrop.DominanceRank.GAMMA) {
+                hasGamma = true;
+                break;
+            }
+        }
+
+        Lycanthrop.DominanceRank bornRank = hasGamma
+                ? Lycanthrop.DominanceRank.GAMMA
+                : Lycanthrop.DominanceRank.OMEGA;
+
         int litterSize = (int) (Math.random() * 7) + 1;
-        for (int i = 0; i < litterSize; i++) {
-            String gender = Math.random() < 0.5 ? "M" : "F";
-            Lycanthrop young = new Lycanthrop(
-                    "Lycanthrop_" + (pack.getLycanthrops().size() + 1),
-                    gender,
-                    1
-            );
-            young.setAgeCategory(Lycanthrop.AgeCategory.YOUNG);
-            young.setRank(Lycanthrop.DominanceRank.OMEGA);
-            pack.addLycanthrop(young);
+        for (int i = 1; i <= litterSize; i++) {
+            String gender = (Math.random() < 0.5) ? "M" : "F";
+            Lycanthrop child = new Lycanthrop("Petit_" + i, gender, 0, bornRank);
+            child.setAgeCategory(Lycanthrop.AgeCategory.YOUNG);
+            pack.addLycanthrop(child);
+            offspring.add(child);
         }
         System.out.println("Naissance de " + litterSize + " petits lycanthropes dans la meute " + pack.getName());
+        return offspring;
     }
 
     @Override

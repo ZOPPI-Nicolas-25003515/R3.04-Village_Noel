@@ -3,6 +3,8 @@ package Character.Creature;
 import Character.Pack.Pack;
 import Character.Humanoid.Humanoid;
 import Area.Area;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Lycanthrop extends Creature {
 
@@ -31,6 +33,8 @@ public class Lycanthrop extends Creature {
         }
     }
 
+
+
     private AgeCategory ageCategory;
     private int strength;
     private int dominationFactor;
@@ -38,6 +42,8 @@ public class Lycanthrop extends Creature {
     private double level;
     private double impulsivenessFactor;
     private Pack pack;
+    private Area area;
+    private static final List<Lycanthrop> ALL_LYCANTHROPS = new ArrayList<>();
 
     public Lycanthrop(String name, String gender, int age) {
         super(name, gender, age);
@@ -48,6 +54,7 @@ public class Lycanthrop extends Creature {
         this.impulsivenessFactor = 0.5;
         this.pack = null;
         computeLevel();
+        ALL_LYCANTHROPS.add(this);
     }
 
     public Lycanthrop(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
@@ -58,6 +65,13 @@ public class Lycanthrop extends Creature {
         this.rank = DominanceRank.OMEGA;
         this.impulsivenessFactor = 0.5;
         this.pack = null;
+        computeLevel();
+        ALL_LYCANTHROPS.add(this);
+    }
+
+    public Lycanthrop(String name, String gender, int age, DominanceRank rank) {
+        this(name, gender, age);
+        this.rank = (rank != null) ? rank : DominanceRank.OMEGA;
         computeLevel();
     }
 
@@ -87,13 +101,58 @@ public class Lycanthrop extends Creature {
                 + "\nMeute : " + packName);
     }
 
-    public void howl(String howlType) {
-        System.out.println(getName() + " pousse un hurlement : " + howlType);
+    public void howl(Howl.HowlType type) {
+        howl(type, true, null);
     }
 
-    public void hearHowl(Lycanthrop sender, String howlType) {
-        if (isAlive()) {
-            System.out.println(getName() + " entend le hurlement de " + sender.getName() + " : " + howlType);
+    private void howl(Howl.HowlType type, boolean allowReply, Lycanthrop replyTarget) {
+        if (!isAlive() || type == null) {
+            return;
+        }
+        Howl howl = new Howl(this, type);
+        howl.displayCharacteristics();
+        broadcastHowl(howl, allowReply, replyTarget);
+    }
+
+    private void broadcastHowl(Howl howl, boolean allowReply, Lycanthrop replyTarget) {
+        for (Lycanthrop target : ALL_LYCANTHROPS) {
+            if (target != this && target.isAlive()) {
+                if (replyTarget == null || target == replyTarget) {
+                    target.hearHowl(howl, allowReply);
+                }
+            }
+        }
+    }
+
+    public void hearHowl(Howl howl) {
+        hearHowl(howl, true);
+    }
+
+    private void hearHowl(Howl howl, boolean allowReply) {
+        if (!isAlive() || howl == null || howl.getSender() == this) {
+            return;
+        }
+        System.out.println(getName() + " entend un hurlement :");
+        howl.displayCharacteristics();
+
+        if (!allowReply) {
+            return;
+        }
+
+        Lycanthrop sender = howl.getSender();
+        Howl.HowlType type = howl.getType();
+
+        if (type == Howl.HowlType.PACK_AFFILIATION) {
+            if (this.pack != null && this.pack == sender.getPack()) {
+                howl(Howl.HowlType.PACK_AFFILIATION, false, null);
+            } else if (this.pack != null && this.pack != sender.getPack() && Math.random() < 0.5) {
+                howl(Howl.HowlType.PACK_AFFILIATION, false, null);
+            }
+        } else if (type == Howl.HowlType.DOMINATION) {
+            Howl.HowlType responseType = (this.level < sender.getLevel())
+                    ? Howl.HowlType.SUBMISSION
+                    : Howl.HowlType.AGGRESSION;
+            howl(responseType, false, sender);
         }
     }
 
@@ -108,9 +167,33 @@ public class Lycanthrop extends Creature {
     }
 
     public void transformIntoHuman() {
+        if (!isAlive()) {
+            return;
+        }
         System.out.println(getName() + " se transforme en humain.");
-        if (pack != null && level < 15) {
-            leavePack();
+
+        if (pack != null) {
+            double leaveChance = 1.0 - (level / 30.0);
+            if (leaveChance < 0.1) {
+                leaveChance = 0.1;
+            }
+            if (leaveChance > 0.9) {
+                leaveChance = 0.9;
+            }
+
+            if (Math.random() < leaveChance) {
+                Pack oldPack = pack;
+                if (area != null && area.getPresent() != null) {
+                    area.getPresent().remove(this);
+                }
+                setAlive(false);
+                rank = null;
+                area = null;
+                System.out.println(getName() + " quitte sa meute et son enclos (équivalent à la mort du lycanthrope).");
+                oldPack.handleHumanDeparture(this);
+            } else {
+                System.out.println(getName() + " reste dans la meute malgré sa transformation.");
+            }
         }
     }
 
@@ -187,5 +270,18 @@ public class Lycanthrop extends Creature {
 
     public void setPack(Pack pack) {
         this.pack = pack;
+    }
+
+    public void moveToArea(Area newArea) {
+        this.area = newArea;
+        System.out.println(getName() + " se déplace vers " + (newArea != null ? newArea.getName() : "aucun endroit"));
+    }
+
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
     }
 }
