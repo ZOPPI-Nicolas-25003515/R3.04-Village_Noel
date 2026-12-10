@@ -1,12 +1,16 @@
 package Building;
 
-import Area.Area;
+import java.util.ArrayList;
+import Error.Error;
+import Character.Character;
 
-public class Building extends Area{
+public class Building{
     private int capacity;
-    private int surface;
     private Cleanliness state;
     private int nbPresent;
+    private ArrayList<Character> present;
+    private String name;
+    private double area;
 
     protected static enum Cleanliness {
         BAD,
@@ -14,41 +18,76 @@ public class Building extends Area{
         CLEAN;
     }
     
-    public Building(int area, int capacity, Cleanliness state, String name){
-        super(name);
+
+    
+    public Building(double area, int capacity, Cleanliness state, String name){
+        this.name = name;
+        this.present = new ArrayList<Character>();
         this.state = state;
         this.nbPresent = 0;
+        this.capacity = capacity;
+        this.area = area;
     }
+
+    public Building(double area, Cleanliness state, String name){
+        this.name = name;
+        this.present = new ArrayList<Character>();
+        this.state = state;
+        this.nbPresent = 0;
+        this.capacity = 10;
+        this.area = area;
+    }
+
+
 
     public int getCapacity() {
         return capacity;
     }
-    public int getSurface() {
-        return surface;
-    }
+    
     public int getNbPresent() {
         return nbPresent;
     }
+    
     public Cleanliness getState() {
         return state;
     }
-    
-    @Override 
+
     public String getStringCharacter(){
-        if (!this.getPresent().isEmpty()){
+        if (!(present.isEmpty())){
             StringBuilder str = new StringBuilder();
-            for (int i=0; i<this.getPresent().size()-1; i++){
-                str.append(this.getPresent().get(i).toString() + '\n');
+            for (int i=0; i<present.size()-1; i++){
+                str.append(present.get(i).toString() + '\n');
             }
             return str.toString();
         }
-        return "Aucun personnage présent dans le bâtiment.";
+        return "Aucun personnage présent dans la zone.";
     }
+
+    public ArrayList<Character> getPresent() {
+        return present;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+
 
     public void setNbPresent(int nbPresent) {
         this.nbPresent = nbPresent;
     }
 
+    public void setPresent(ArrayList<Character> present) {
+        this.present = present;
+    }
+
+
+
+    
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
             return "Etat du bâtiment: CLEAN";
@@ -59,5 +98,9 @@ public class Building extends Area{
                 return "Nett                                                                                                                                                                                oyage impossible, personne(s) presente(s)";
             }
         }
+    }
+
+    public void addPresent(Character present) throws Error{
+        this.present.add(present);
     }
 }

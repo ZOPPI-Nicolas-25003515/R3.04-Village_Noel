@@ -1,6 +1,5 @@
 package Character;
 import Food.Food;
-import Area.Area;
 
 import java.util.ArrayList;
 

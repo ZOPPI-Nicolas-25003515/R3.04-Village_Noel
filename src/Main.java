@@ -1,4 +1,3 @@
-import Character.Character;
 import Character.Humanoid.Imp;
 import Food.Food;
 

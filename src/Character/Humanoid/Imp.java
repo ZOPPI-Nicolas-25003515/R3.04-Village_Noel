@@ -1,8 +1,8 @@
 package Character.Humanoid;
-import Prank.Prank;
 import Area.Area;
 import Character.Worker;
 import Character.Fun;
+import Building.WorkShop;
 
 public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;

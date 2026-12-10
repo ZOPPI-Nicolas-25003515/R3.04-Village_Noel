@@ -1,7 +1,8 @@
 package Character.Humanoid;
 import Area.Area;
-import Character.Humanoid.Humanoid;
 import Character.Fun;
+import Building.ToyShop;
+import Building.PlayingArea;
 
 public class Child extends Humanoid implements Fun {
     private boolean isChilling = false;
