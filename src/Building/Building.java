@@ -12,6 +12,10 @@ public class Building{
     private String name;
     private double area;
 
+    /**
+     * Type utilisé pour définir l'état ménagé du bâtiment.
+     * Cleanliness
+     */
     protected static enum Cleanliness {
         BAD,
         GOOD,
@@ -20,11 +24,11 @@ public class Building{
     
 
     /**
-     * Building constructor
-     * @param area : double representing the building's surface area.
-     * @param capacity : integer representing the building's maximum capacity.
-     * @param state : Cleanliness (BAD, GOOD or CLEAN) defining the building's cleanliness.
-     * @param name : String giving the building's name, in French.
+     * Constructeur de Building.
+     * @param area : double représente la surface du bâtiment.
+     * @param capacity : integer qui représente la capacité maximun du bâtiment.
+     * @param state : Cleanliness (BAD, GOOD or CLEAN) définissant la propreté du bâtiment.
+     * @param name : String qui donne le nom du type de bâtiment, en français.
      */
     public Building(double area, int capacity, Cleanliness state, String name){
         this.name = name;
@@ -36,10 +40,10 @@ public class Building{
     }
 
     /**
-     * Building constructor
-     * @param area : double representing the building's surface area.
-     * @param state : Cleanliness (BAD, GOOD or CLEAN) defining the building's cleanliness.
-     * @param name : String giving the building's name, in French.
+     * Constructeur de Building avec une capacité de base de 10.
+     * @param area : double représente la surface du bâtiment.
+     * @param state : Cleanliness (BAD, GOOD or CLEAN) définissant la propreté du bâtiment.
+     * @param name : String qui donne le nom du type de bâtiment, en français.
      */
     public Building(double area, Cleanliness state, String name){
         this.name = name;
@@ -52,32 +56,32 @@ public class Building{
 
 
     /**
-     * Returns the capacity of the building.
-     * @return int : capacity
+     * Renvoie la capacité maximum du bâtiment.
+     * @return capacity de type integer
      */
     public int getCapacity() {
         return capacity;
     }
     
     /**
-     * Returns the number of presents in the building.
-     * @return int : nbPresent
+     * Renvoie le nombre de personnage présent dans le bâtiment.
+     * @return nbPresent de type integer.
      */
     public int getNbPresent() {
         return nbPresent;
     }
     
     /**
-     * Returns the state of cleanliness of the building.
-     * @return Cleanliness : state
+     * Renvoie l'état de propreté du bâtiment.
+     * @return state de type Cleanliness.
      */
     public Cleanliness getState() {
         return state;
     }
 
     /**
-     * Returns the list of all characters in the building.
-     * @return String : List of characters in the building.
+     * Renvoie la liste des personnages présent dans le bâtiment. 
+     * @return la liste des personnages présent dans le bâtiment en type String.
      */
     public String getStringCharacter(){
         if (!(present.isEmpty())){
@@ -91,24 +95,24 @@ public class Building{
     }
 
     /**
-     * Returns the list of all characters in the building. 
-     * @return ArrayList<Character> : present
+     * Renvoie la liste des personnages présent dans le bâtiment. 
+     * @return la liste des personnages présent dans le bâtiment en type ArrayList<Character>.
      */
     public ArrayList<Character> getPresent() {
         return present;
     }
 
     /**
-     * Returns the building's name.
-     * @return String : name
+     * Renvoie le nom du bâtiment.
+     * @return name de type String.
      */
     public String getName() {
         return name;
     }
 
     /**
-     * Returns the building's area.
-     * @return double : area
+     * Renvoie la surface du bâtiment.
+     * @return arae de type double.
      */
     public double getArea() {
         return area;
@@ -116,16 +120,16 @@ public class Building{
 
 
     /**
-     * Sets the numbers of character in the building.
-     * @param nbPresent : int
+     * Mets un nombre comme le nombre de personne présente dans le bâtiment.
+     * @param nbPresent entier plus petit ou égal à la capacité du bâtiment.
      */
     public void setNbPresent(int nbPresent) {
         this.nbPresent = nbPresent;
     }
 
     /**
-     * Sets the list of character in the building.
-     * @param present : ArrayList<Character>
+     * Mets une liste de personnage comme la liste de personnage présent dans le bâtiment.
+     * @param present une liste de type Character.
      */
     public void setPresent(ArrayList<Character> present) {
         this.present = present;
@@ -134,8 +138,8 @@ public class Building{
 
 
     /**
-     * Performs the maintenance of the building.
-     * @return String : Cleanliness state of the building and whether the maintenance was successful.
+     * Fait le ménage du bâtiment si aucun personnage n'est dedans.
+     * @return un String avec l'état du bâtiment et si le nettoyage a eu lieu.
      */
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
@@ -150,9 +154,9 @@ public class Building{
     }
 
     /**
-     * Adds a character to the list of characters present in the building if there is enough space left.  
-     * @param present : Character
-     * @throws Error
+     * Ajoute un personnage dans le bâtiment si cela est possible.
+     * @param present Personnage de type Character.
+     * @throws Error renvoie une erreur si il n'y a plus assez de place dans le bâtiment.
      */
     public void addPresent(Character present) throws Error{
         if (this.getNbPresent() < this.getCapacity()){
