@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 import java.time.LocalTime;
 
@@ -7,9 +7,12 @@ public class ClockTower extends Building{
     private LocalTime date;
     private int christmasIndicator = 100;
 
-    public ClockTower(int area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Tour de l'horloge");
-        this.date = LocalTime.now();
+    public ClockTower(String name, int capacity, int surface, Cleanliness state) {
+        super(name, capacity, surface, state);
+    }
+
+    public ClockTower(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+        super(name, capacity, surface, state, isOpen);
     }
 
     public int getChristmasIndicator() {

@@ -1,7 +1,6 @@
-package Character.Humanoid;
-import Area.Area;
-import Character.Humanoid.Humanoid;
-import Character.Fun;
+package character.humanoid;
+import building.Building;
+import character.Fun;
 
 public class Child extends Humanoid implements Fun {
     private boolean isChilling = false;
@@ -36,7 +35,7 @@ public class Child extends Humanoid implements Fun {
                         super.toString();
     }
 
-    public void haveFun(Area area) {
+    public void haveFun(Building building) {
         //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
     }
 

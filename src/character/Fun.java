@@ -1,7 +1,7 @@
-package Character;
-import Area.Area;
+package character;
+import building.Building;
 
 public interface Fun {
-    public void haveFun(Area area);
+    public void haveFun(Building building);
     public void stopHavingFun();
 }

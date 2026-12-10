@@ -1,9 +1,13 @@
-package Building;
+package building;
 
 public class Enclosure extends Building {
-    
-    public Enclosure(int area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Enclos");
+
+    public Enclosure(String name, int capacity, int surface, Cleanliness state) {
+        super(name, capacity, surface, state);
+    }
+
+    public Enclosure(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+        super(name, capacity, surface, state, isOpen);
     }
 
     public String getTypeCreature(){

@@ -1,6 +1,6 @@
-package Character.Humanoid;
-import Area.Area;
-import Character.Worker;
+package character.humanoid;
+import building.Building;
+import character.Worker;
 
 public class Fairy extends Humanoid implements Worker {
     private boolean isWorking = false;
@@ -32,7 +32,7 @@ public class Fairy extends Humanoid implements Worker {
 
 
 
-    public void work(Area area) {
+    public void work(Building building) {
         //if (area instanceof WorkShop) this.setWorking(true);
     }
 

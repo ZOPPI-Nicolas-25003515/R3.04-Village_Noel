@@ -1,20 +1,19 @@
-package Building;
-import Character.Creature.Creature;
-import Character.Humanoid.PranksterImp;
-import Strategy.Strategy;
-import Strategy.RemoveDeadStrategy;
-import Strategy.CleanStrategy;
+package building;
+import character.creature.Creature;
+import character.humanoid.Humanoid;
+import character.humanoid.PranksterImp;
+import character.Character;
+import java.util.ArrayList;
 import java.util.Random;
-import Area.Area;
-import SantaClaus.SantaClaus;
-import Strategy.FuneraryEncounterStrategy;
+import santaClaus.SantaClaus;
 
-public class Building extends Area{
+public abstract class Building{
+    private ArrayList<Character> present = new ArrayList<Character>();
+    private String name;
     private int capacity;
     private int surface;
     private Cleanliness state;
     private int nbPresent;
-    private Strategy strategy;
     private boolean isOpen;
 
     public enum Cleanliness {
@@ -22,13 +21,25 @@ public class Building extends Area{
         GOOD,
         CLEAN;
     }
-    
-    public Building(int area, int capacity, Cleanliness state, String name){
-        super(name);
+
+
+    public Building(String name, int capacity, int surface, Cleanliness state) {
+        this.name = name;
+        this.capacity = capacity;
+        this.surface = surface;
         this.state = state;
-        this.nbPresent = 0;
     }
 
+    public Building(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+        this.name = name;
+        this.capacity = capacity;
+        this.surface = surface;
+        this.state = state;
+        this.isOpen = isOpen;
+    }
+
+    public String getName() {return name;}
+    public ArrayList<Character> getPresent() {return present;}
     public int getCapacity() {
         return capacity;
     }
@@ -54,16 +65,16 @@ public class Building extends Area{
         return "Aucun personnage présent dans le bâtiment.\n";
     }
 
+    public void setPresent(ArrayList<Character> present) {
+        this.present = present;
+    }
+
     public void setNbPresent(int nbPresent) {
         this.nbPresent = nbPresent;
     }
 
     public void setState(Cleanliness state) {
         this.state = state;
-    }
-
-    public void setStrategy(Strategy strategy) {
-        this.strategy = strategy;
     }
 
     public String maintenance(){
@@ -80,41 +91,72 @@ public class Building extends Area{
 
     @Override
     public String toString() {
-        return "Building{" +
-                "capacity=" + capacity +
-                ", surface=" + surface +
-                ", state=" + state +
-                ", nbPresent=" + nbPresent +
-                ", strategy=" + strategy +
-                ", isOpen=" + isOpen +
-                '}';
+        return
+                "\nNom : " + name +
+                        "\nCapacité : " + capacity +
+                        "\nSurface : " + surface +
+                        "\nEtat : " + state +
+                        "\nOuvert : " + isOpen +
+                        "\nPersonnages : \n" + this.getPresent().toString() +
+                        "\n";
     }
 
-    public void launchStrategy(Object o) {
-        strategy.execute(o);
+    public void removeDead(SantaClaus santaClaus, Graveyard graveyard) {
+        for (int i = 0; i < this.getPresent().size(); ++i) {
+            if(!this.getPresent().get(i).isAlive()) santaClaus.moveCharacterInside(this.getPresent().get(i),this,graveyard);
+        }
+    }
+
+    public void triggerFuneraryEncounter(Creature creature) {
+        Random rand = new Random();
+        int random;
+        for (int i = 0; i < this.getPresent().size(); ++i) {
+            if (this.getPresent().get(i) instanceof Humanoid humanoid && humanoid.isAlive()) {
+                //if (humanoid.isNoisy()) random = rand.nextInt(1, 17);
+                //else
+                if (!humanoid.isActive()) random = rand.nextInt(1, 30);
+                else random = rand.nextInt(1, 50);
+                if (random == 1)
+                    creature.devoure(humanoid, this);
+            }
+        }
+    }
+
+    public void triggerBuildingEvent(Character character) {
+        if (character instanceof PranksterImp pranksterImp)
+            pranksterImp.makePrank(this);
+    }
+
+    public void triggerDirtying () {
+        Random rand = new Random();
+        int random = rand.nextInt(1, 8);
+        if (random == 1) {
+            switch (this.getState()) {
+                case Building.Cleanliness.CLEAN -> this.setState(Building.Cleanliness.GOOD);
+                case Building.Cleanliness.GOOD -> this.setState(Building.Cleanliness.BAD);
+            }
+        }
+    }
+
+    public void addPresent(Character present){
+        ArrayList<Character> temp = this.getPresent();
+        temp.add(present);
+        this.setPresent(temp);
+        this.setNbPresent(getNbPresent()+1);
     }
 
     public void updateBuilding(Graveyard graveyard,SantaClaus santaClaus) {
-        Random rand = new Random();
-        int random;
-        Strategy st;
-        st = new FuneraryEncounterStrategy(this);
-        this.setStrategy(st);
         for (int i = 0; i < this.getPresent().size(); ++i) {
-            if (this.getPresent().get(i) instanceof Creature creature)
-                this.launchStrategy(creature);
+            if (this.getPresent().get(i) instanceof Creature creature) {
+                this.triggerFuneraryEncounter(creature);
+            }
         }
-        st = new RemoveDeadStrategy(graveyard,santaClaus);
-        this.setStrategy(st);
-        this.launchStrategy(this);
-        st = new CleanStrategy();
-        this.setStrategy(st);
-        this.launchStrategy(this);
+        this.removeDead(santaClaus,graveyard);
         for (int i = 0; i < this.getPresent().size(); ++i) {
-            if (this.getPresent().get(i) instanceof PranksterImp pranksterImp)
-                pranksterImp.makePrank(this);
+            this.triggerBuildingEvent(this.getPresent().get(i));
             this.getPresent().get(i).updateCharacter();
         }
+        this.triggerDirtying();
 
     }
 }

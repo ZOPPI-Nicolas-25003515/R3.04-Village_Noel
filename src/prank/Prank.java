@@ -1,4 +1,4 @@
-package Prank;
+package prank;
 public class Prank {
 
     public enum PrankType {

@@ -1,7 +1,6 @@
-package Character.Humanoid;
-import Character.Worker;
-import Character.Fun;
-import Area.Area;
+package character.humanoid;
+import building.Building;
+import character.Worker;
 
 
 public class ElfPostMan extends Humanoid implements Worker {
@@ -38,7 +37,7 @@ public class ElfPostMan extends Humanoid implements Worker {
                 super.toString();
     }
 
-    public void work(Area area) {
+    public void work(Building building) {
         //if (area instanceof Post) this.setWorking(true);
     }
 

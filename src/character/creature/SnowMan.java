@@ -1,8 +1,6 @@
-package Character.Creature;
+package character.creature;
 
-import Strategy.Strategy;
-import Strategy.HungerStrategy;
-import Strategy.FatigueStrategy;
+import strategy.Strategy;
 
 public class SnowMan extends Creature {
     int timeStayed = 0;
@@ -51,11 +49,7 @@ public class SnowMan extends Creature {
     @Override
     public void updateCharacter() {
         this.checkTimeStayed();
-        Strategy st = new HungerStrategy();
-        this.setStrategy(st);
-        this.launchStrategy(this);
-        st = new FatigueStrategy();
-        this.setStrategy(st);
-        this.launchStrategy(this);
+        this.triggerHunger();
+        this.triggerFatigue();
     }
 }

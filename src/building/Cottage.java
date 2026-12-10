@@ -1,16 +1,22 @@
-package Building;
+package building;
 
 public class Cottage extends Building {
 
     private Gender gender;
 
-    protected static enum Gender {
+    public enum Gender {
         Man,
         Woman;
     }
 
-    public Cottage(int area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Chalet");
+    public Cottage(String name, int capacity, int surface, Cleanliness state, Gender gender) {
+        super(name, capacity, surface, state);
+        this.gender = gender;
+    }
+
+    public Cottage(String name, int capacity, int surface, Cleanliness state, boolean isOpen, Gender gender) {
+        super(name, capacity, surface, state, isOpen);
+        this.gender = gender;
     }
 
     public Gender getGender() {

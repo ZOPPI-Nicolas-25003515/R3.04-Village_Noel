@@ -1,7 +1,11 @@
-package Building;
+package building;
 
 public class ToyShop extends Building{
-    public ToyShop(int area, int capacity, Cleanliness state, String name) {
-        super(area, capacity, state, name);
+    public ToyShop(String name, int capacity, int surface, Cleanliness state) {
+        super(name, capacity, surface, state);
+    }
+
+    public ToyShop(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+        super(name, capacity, surface, state, isOpen);
     }
 }

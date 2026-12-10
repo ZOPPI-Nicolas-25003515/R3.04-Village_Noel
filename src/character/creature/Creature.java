@@ -1,8 +1,7 @@
-package Character.Creature;
-import Area.Area;
-import Building.Building;
-import Character.Character;
-import Character.Humanoid.Humanoid;
+package character.creature;
+import building.Building;
+import character.Character;
+import character.humanoid.Humanoid;
 
 public abstract class Creature extends Character {
 
@@ -28,8 +27,8 @@ public abstract class Creature extends Character {
             this.setChristmasIndicator(this.getChristmasIndicator() + 10);
             System.out.println(this.getName() + " a dévoré " + humanoid.getName() + " !\n");
             for (int i = 0; i < building.getPresent().size(); ++i) {
-                if (building.getPresent().get(i) instanceof Humanoid humanoidtest){
-                    humanoidtest.setChristmasIndicator(this.getChristmasIndicator() - 50);
+                if (building.getPresent().get(i) instanceof Humanoid humanoidd){
+                    humanoidd.setChristmasIndicator(this.getChristmasIndicator() - 50);
                 }
             }
         }
