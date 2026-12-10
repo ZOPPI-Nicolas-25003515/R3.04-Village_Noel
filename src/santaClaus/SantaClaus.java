@@ -27,7 +27,7 @@ public class SantaClaus {
         if (!buildingDest.isOpen() || buildingDest.getPresent().size() >= buildingDest.getCapacity()) return;
         if (character instanceof Creature ) {
             if (buildingDest instanceof Enclosure enclosure && !character.getClass().toString().equals(enclosure.getTypeCreature())) return;
-            if (buildingDest instanceof Workshop || buildingDest instanceof ToyShop || buildingDest instanceof PostOffice) return;
+            if (buildingDest instanceof WorkShop || buildingDest instanceof ToyShop || buildingDest instanceof PostOffice) return;
             }
         if (character instanceof Humanoid && buildingDest instanceof Enclosure) return;
         this.move(character,buildingStart,buildingDest);

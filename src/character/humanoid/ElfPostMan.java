@@ -1,9 +1,9 @@
 package character.humanoid;
 import building.Building;
 import character.Worker;
-import Building.Building;
-import Character.Worker;
-import Building.PostOffice;
+import building.Building;
+import character.Worker;
+import building.PostOffice;
 
 
 public class ElfPostMan extends Humanoid implements Worker {

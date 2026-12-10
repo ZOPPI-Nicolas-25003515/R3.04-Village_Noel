@@ -3,19 +3,13 @@ package building;
 import java.time.LocalTime;
 
 public class ClockTower extends Building{
+    double area = 25.0;
+    int capacity = 0;
     
     private LocalTime date;
-    private int christmasIndicator = 100;
 
-    public ClockTower(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Tour de l'horloge");
-        this.date = LocalTime.now();
-    }
-
-
-
-    public int getChristmasIndicator() {
-        return christmasIndicator;
+    public ClockTower() {
+        super("Tour de l'Horloge", Cleanliness.CLEAN);
     }
 
     public LocalTime getDate() {

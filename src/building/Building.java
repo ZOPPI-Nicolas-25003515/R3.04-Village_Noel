@@ -6,12 +6,13 @@ import character.Character;
 import java.util.ArrayList;
 import java.util.Random;
 import santaClaus.SantaClaus;
+import error.Error;
 
 public abstract class Building{
     private ArrayList<Character> present = new ArrayList<Character>();
+    private double area;
     private String name;
     private int capacity;
-    private int surface;
     private Cleanliness state;
     private int nbPresent;
     private boolean isOpen;
@@ -23,29 +24,34 @@ public abstract class Building{
     }
 
 
-    public Building(String name, int capacity, int surface, Cleanliness state) {
+    public Building(String name, double area, int capacity, Cleanliness state) {
         this.name = name;
+        this.area = area;
         this.capacity = capacity;
-        this.surface = surface;
         this.state = state;
     }
 
-    public Building(String name, int capacity, int surface, Cleanliness state, boolean isOpen) {
+    public Building(double area, String name, int capacity, Cleanliness state, boolean isOpen) {
+        this.area = area;
         this.name = name;
         this.capacity = capacity;
-        this.surface = surface;
         this.state = state;
         this.isOpen = isOpen;
     }
+
+    public Building(String name, Cleanliness state) {
+        this.name = name;
+        this.state = state;
+    }
+
+
 
     public String getName() {return name;}
     public ArrayList<Character> getPresent() {return present;}
     public int getCapacity() {
         return capacity;
     }
-    public int getSurface() {
-        return surface;
-    }
+    public double getArea() {return area;}
     public int getNbPresent() {
         return nbPresent;
     }
@@ -64,6 +70,8 @@ public abstract class Building{
         }
         return "Aucun personnage présent dans le bâtiment.\n";
     }
+
+    public void setArea(double area) {this.area = area;}
 
     public void setPresent(ArrayList<Character> present) {
         this.present = present;
@@ -94,7 +102,7 @@ public abstract class Building{
         return
                 "\nNom : " + name +
                         "\nCapacité : " + capacity +
-                        "\nSurface : " + surface +
+                        "\nSurface : " + area +
                         "\nEtat : " + state +
                         "\nOuvert : " + isOpen +
                         "\nPersonnages : \n" + this.getPresent().toString() +
@@ -138,7 +146,7 @@ public abstract class Building{
         }
     }
 
-    public void addPresent(Character present){
+    public void addPresent(Character present) throws Error {
         ArrayList<Character> temp = this.getPresent();
         temp.add(present);
         this.setPresent(temp);

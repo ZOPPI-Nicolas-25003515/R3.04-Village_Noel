@@ -1,10 +1,8 @@
 package character.humanoid;
 import building.Building;
 import character.Fun;
-import Area.Area;
-import Character.Fun;
-import Building.ToyShop;
-import Building.PlayingArea;
+import building.ToyShop;
+import building.PlayingArea;
 
 public class Child extends Humanoid implements Fun {
     private boolean isChilling = false;
@@ -40,7 +38,7 @@ public class Child extends Humanoid implements Fun {
     }
 
     public void haveFun(Building building) {
-        if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+        if (building instanceof ToyShop || building instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {

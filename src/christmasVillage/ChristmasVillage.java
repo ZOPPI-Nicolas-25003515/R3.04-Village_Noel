@@ -3,17 +3,18 @@ package christmasVillage;
 import building.*;
 import character.creature.Lycanthrop;
 import character.humanoid.Imp;
+import error.Error;
 import game.GameControl;
 import santaClaus.SantaClaus;
 import java.util.ArrayList;
 import prank.Prank;
 import game.Simulation;
 import character.Character;
-import building.Workshop;
+import building.WorkShop;
 
 public class ChristmasVillage {
     private static SantaClaus santaClaus = new SantaClaus();
-    private static Graveyard graveyard = new Graveyard("Cimetière",50,50,Building.Cleanliness.BAD);
+    private static Graveyard graveyard = new Graveyard("Cimetière",Building.Cleanliness.BAD);
     private int capacity = 100;
     private int surface = 200;
     private static ArrayList<Character> outsideCharacters = new ArrayList<Character>();
@@ -43,21 +44,21 @@ public class ChristmasVillage {
 
 
 
-    static void main(String[] args) {
+    static void main(String[] args) throws Error {
         Simulation s = new Simulation(buildings,santaClaus,graveyard);
         Thread thread1 = new Thread(s);
         Thread thread2 = new Thread(new GameControl(santaClaus,buildings));
 
-        Cottage cottage = new Cottage("Châlet 1",40,15, Building.Cleanliness.BAD, Cottage.Gender.Man);
-        Cottage cottage2 = new Cottage("Châlet 2",40,15, Building.Cleanliness.BAD, Cottage.Gender.Woman);
+        Cottage cottage = new Cottage("Châlet 1",40,15, Building.Cleanliness.BAD, Cottage.Gender.Men);
+        Cottage cottage2 = new Cottage("Châlet 2",40,15, Building.Cleanliness.BAD, Cottage.Gender.Women);
 
-        ClockTower clockTower = new ClockTower("Tour de l'horloge",30,30,Building.Cleanliness.BAD);
+        ClockTower clockTower = new ClockTower();
         Confectionery confectionery = new Confectionery("Confiserie",30,30,Building.Cleanliness.BAD);
         Enclosure enclosureL = new Enclosure("Enclos de lycanthrope",30,30,Building.Cleanliness.BAD);
         PlayingArea playingArea = new PlayingArea("Zone de jeu",30,30,Building.Cleanliness.BAD);
         PostOffice post = new PostOffice("Office de poste",30,30,Building.Cleanliness.BAD);
         ToyShop toyShop = new ToyShop("Magasin de jouets",30,30,Building.Cleanliness.BAD);
-        Workshop workshop = new Workshop("Atelier de fabrication",30,30,Building.Cleanliness.BAD);
+        WorkShop workShop = new WorkShop("Atelier de fabrication",30,30,Building.Cleanliness.BAD);
 
         cottage.addPresent(new Imp("miguel","m",39, Prank.PrankType.ROLLED_TOILET_PAPER));
         cottage.addPresent(new Imp("m","m",39, Prank.PrankType.ROLLED_TOILET_PAPER));
@@ -74,7 +75,7 @@ public class ChristmasVillage {
         buildings.add(playingArea);
         buildings.add(post);
         buildings.add(toyShop);
-        buildings.add(workshop);
+        buildings.add(workShop);
 
         buildings.add(new Confectionery("Confiserie",40,15,Building.Cleanliness.CLEAN));
         thread1.start();

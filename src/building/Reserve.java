@@ -1,35 +1,45 @@
-package Building;
+package building;
 
-import Error.Error;
-import Character.Character;
+import error.Error;
+import character.Character;
+import food.Food;
+
+import java.util.ArrayList;
 
 public class Reserve extends Building {
-    
-    private int  stock;
+    private int max;
+    private ArrayList<Food.FoodType> stock;
 
 
+    public Reserve(String name, double area,Cleanliness state, int max) {
+        super(name, area, 0, state);
+        this.max = max;
+    }
 
-    public Reserve(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Réserve");
-        this.stock = 100;
+    public Reserve(double area, String name,Cleanliness state, boolean isOpen, int stock,int max) {
+        super(area, name, 0, state, isOpen);
+        this.max = max;
+    }
+
+    public Reserve(String name, Cleanliness state, int stock,int max) {
+        super(name, state);
+        this.max = max;
+    }
+
+    public int getMax() {
+        return max;
     }
 
 
 
-    public int getStock() {
-        return stock;
+    public void setMax(int max) {
+        this.max = max;
     }
 
 
 
-    public void setStock(int stock) {
-        this.stock = stock;
-    }
-
-
-
-    @Override 
-    public void addPresent(Character present) throws Error{
+    @Override
+    public void addPresent(Character character) throws Error{
         throw new Error("Aucun personnage ne peut rentrer dans la réserve.");
     }
 }

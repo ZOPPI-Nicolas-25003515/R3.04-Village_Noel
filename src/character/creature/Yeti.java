@@ -1,6 +1,6 @@
 package character.creature;
 
-import Character.Character;
+import character.Character;
 import building.Building;
 import character.Character;
 

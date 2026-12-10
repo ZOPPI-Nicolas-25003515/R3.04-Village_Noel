@@ -2,20 +2,27 @@ package building;
 
 public class Cottage extends Building {
 
-    private Gender gender;
+    public final Gender gender;
 
-    enum Gender {
+    public enum Gender {
         Men,
         Women;
     }
 
-
-
-    public Cottage(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Chalet");
+    public Cottage(String name, double area, int capacity, Cleanliness state, Gender gender) {
+        super(name, area, capacity, state);
+        this.gender = gender;
     }
 
+    public Cottage(double area, String name, int capacity, Cleanliness state, boolean isOpen, Gender gender) {
+        super(area, name, capacity, state, isOpen);
+        this.gender = gender;
+    }
 
+    public Cottage(String name, Cleanliness state, Gender gender) {
+        super(name, state);
+        this.gender = gender;
+    }
 
     public Gender getGender() {
         return gender;

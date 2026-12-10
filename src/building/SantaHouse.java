@@ -1,8 +1,11 @@
 package building;
 
 public class SantaHouse extends Building {
+    double area = 50.0;
+    double capacity = 0;
+    boolean isOpen = false;
 
-    public SantaHouse(double area, Cleanliness state){
-        super(area, 0, state, "Maison du père Noël");
+    public SantaHouse() {
+        super("Maison du Père Noël", Building.Cleanliness.CLEAN);
     }
 }

@@ -1,17 +1,23 @@
 package building;
 
-import Error.Error;
+import error.Error;
 import java.util.ArrayList;
-import Character.Character;
-import Character.Creature.Creature;
+import character.Character;
+import character.creature.Creature;
 
 public class WorkShop extends Building {
 
-    public WorkShop(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Atelier");
+    public WorkShop(String name, double area, int capacity, Cleanliness state) {
+        super(name, area, capacity, state);
     }
 
+    public WorkShop(String name, Cleanliness state) {
+        super(name, state);
+    }
 
+    public WorkShop(double area, String name, int capacity, Cleanliness state, boolean isOpen) {
+        super(area, name, capacity, state, isOpen);
+    }
 
     @Override
     public void addPresent(Character present) throws Error{

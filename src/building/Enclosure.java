@@ -1,17 +1,23 @@
 package building;
 
 import java.util.ArrayList;
-import Error.Error;
-import Character.Character;
-import Character.Creature.Creature;
+import error.Error;
+import character.Character;
+import character.creature.Creature;
 
 public class Enclosure extends Building {
 
-    public Enclosure(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Enclos");
+    public Enclosure(String name, double area, int capacity, Cleanliness state) {
+        super(name, area, capacity, state);
     }
 
+    public Enclosure(double area, String name, int capacity, Cleanliness state, boolean isOpen) {
+        super(area, name, capacity, state, isOpen);
+    }
 
+    public Enclosure(String name, Cleanliness state) {
+        super(name, state);
+    }
 
     public String getTypeCreature(){
         String str = "";

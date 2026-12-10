@@ -1,9 +1,11 @@
-package Character.Humanoid;
-import Area.Area;
-import Character.Worker;
-import Character.Fun;
-import Building.WorkShop;
+package character.humanoid;
+
+import character.Worker;
+import character.Fun;
+import building.WorkShop;
 import building.Building;
+import character.humanoid.Humanoid;
+import character.humanoid.PranksterImp;
 import prank.Prank;
 import character.Worker;
 import character.Fun;
@@ -82,7 +84,7 @@ public class Imp extends Humanoid implements Worker,Fun {
     }
 
     public void work(Building building) {
-        if (area instanceof WorkShop) this.setActive(true);
+        if (building instanceof WorkShop) this.setActive(true);
     }
 
     public void stopWork() {

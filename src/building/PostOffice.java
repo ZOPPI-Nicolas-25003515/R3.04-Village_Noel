@@ -1,17 +1,23 @@
 package building;
 
-import Error.Error;
+import error.Error;
 import java.util.ArrayList;
-import Character.Character;
-import Character.Creature.Creature;
+import character.Character;
+import character.creature.Creature;
 
 public class PostOffice extends Building {
 
-    public PostOffice(double area, int capacity, Cleanliness state){
-        super(area, capacity, state, "Bureau de poste");
+    public PostOffice(String name, double area, int capacity, Cleanliness state) {
+        super(name, area, capacity, state);
     }
 
+    public PostOffice(double area, String name, int capacity, Cleanliness state, boolean isOpen) {
+        super(area, name, capacity, state, isOpen);
+    }
 
+    public PostOffice(String name, Cleanliness state) {
+        super(name, state);
+    }
 
     @Override
     public void addPresent(Character present) throws Error{
