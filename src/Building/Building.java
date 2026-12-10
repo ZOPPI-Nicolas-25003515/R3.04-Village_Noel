@@ -121,7 +121,7 @@ public class Building{
 
     /**
      * Mets un nombre comme le nombre de personne présente dans le bâtiment.
-     * @param nbPresent entier plus petit ou égal à la capacité du bâtiment.
+     * @param nbPresent un entier plus petit ou égal à la capacité du bâtiment.
      */
     public void setNbPresent(int nbPresent) {
         this.nbPresent = nbPresent;
