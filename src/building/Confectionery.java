@@ -6,6 +6,4 @@ public class Confectionery extends Building{
         super(area, capacity, state, "Confiserie");
     }
 
-    public void run() {
-    }
 }

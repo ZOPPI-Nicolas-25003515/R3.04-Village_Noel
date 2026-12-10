@@ -1,8 +1,8 @@
-package Strategy;
+package strategy;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import Food.Food;
+import food.Food;
 
 public class InventorySortStrategy implements Strategy<ArrayList<Food.FoodType>,Void>{
     InventorySortStrategy st;

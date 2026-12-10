@@ -6,7 +6,7 @@ public class Enclosure extends Building {
         super(area, capacity, state, "Enclos");
     }
 
-    public String typeCreature(){
+    public String getTypeCreature(){
         String str = "";
         for (int i=0; i<this.getNbPresent(); i++){
             str = this.getPresent().get(i).getClass().toString();
@@ -15,7 +15,7 @@ public class Enclosure extends Building {
     }
 
     public void addPresent(Character present){
-        if (present.getClass().toString() == typeCreature()){
+        if (present.getClass().toString() == getTypeCreature()){
             this.addPresent(present);
         }        
     }
