@@ -5,15 +5,13 @@ import character.humanoid.Humanoid;
 
 public abstract class Creature extends Character {
 
-    public Creature(String name, String gender, int age) {
+    public Creature(String name, Gender gender, int age) {
         super(name, gender, age);
     }
 
-    public Creature(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Creature(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
-
-
 
     @Override
     public String toString() {
@@ -29,6 +27,7 @@ public abstract class Creature extends Character {
             for (int i = 0; i < building.getPresent().size(); ++i) {
                 if (building.getPresent().get(i) instanceof Humanoid humanoidd){
                     humanoidd.setChristmasIndicator(this.getChristmasIndicator() - 50);
+                    humanoidd.makeSound();
                 }
             }
         }

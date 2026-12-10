@@ -1,7 +1,10 @@
 package building;
 
+import character.humanoid.PranksterImp;
 import error.Error;
 import java.util.ArrayList;
+import java.util.Random;
+
 import character.Character;
 import character.creature.Creature;
 

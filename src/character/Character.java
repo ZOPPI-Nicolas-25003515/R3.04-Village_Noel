@@ -7,24 +7,31 @@ import java.util.Random;
 
 
 public abstract class Character {
+
+    public enum Gender {
+        Men,
+        Women;
+    }
+
+    private Gender gender;
     private String name;
-    private String gender;
     private int age;
     private int hungerIndicator = 100;
     private int fatigueIndicator = 100;
     private int christmasIndicator = 25;
-    private boolean isActive = false;
+    private boolean isActive = true;
     private boolean isAlive = true;
+    private boolean isNoisy = false;
     private ArrayList<Food.FoodType> inventory;
     private int inventoryCapacity = 3;
 
-    public Character(String name, String gender, int age) {
+    public Character(String name, Gender gender, int age) {
         this.name = name;
         this.gender = gender;
         this.age = age;
     }
 
-    public Character(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Character(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         this.name = name;
         this.gender = gender;
         this.age = age;
@@ -39,7 +46,7 @@ public abstract class Character {
         return name;
     }
 
-    public String getGender() {
+    public Gender getGender() {
         return gender;
     }
 
@@ -79,13 +86,16 @@ public abstract class Character {
         return inventoryCapacity;
     }
 
+    public boolean isNoisy() {return isNoisy;}
 
+
+    public void setNoisy(boolean noisy) {isNoisy = noisy;}
 
     public void setName(String name) {
         this.name = name;
     }
 
-    public void setGender(String gender) {
+    public void setGender(Gender gender) {
         this.gender = gender;
     }
 
@@ -122,7 +132,8 @@ public abstract class Character {
 
 
     public void makeSound () {
-        System.out.println("Bonjour !\n");
+        this.setNoisy(true);
+        System.out.println("\n" + this.getName() + " est bruyant(e) !");
     }
 
     public void restore (Food.FoodType food) {
@@ -142,7 +153,6 @@ public abstract class Character {
             this.inventory.add(food);
             InventorySort.execute(this.inventory);
         }
-        else System.out.println("\n" + this.getName() + " ne peut pas porter plus d'objets !");
     }
 
     public String showInventory () {
@@ -203,9 +213,29 @@ public abstract class Character {
 
 
 
+    public void triggerSound() {
+        Random rand = new Random();
+        int random;
+        if (!isNoisy()) {
+            random = rand.nextInt(1,30);
+            if (random == 1) {
+                this.makeSound();
+            }
+        }
+        else {
+            random = rand.nextInt(1,5);
+            if (random == 1) {
+                this.setNoisy(false);
+            }
+        }
+    }
+
     public void updateCharacter() {
-        this.triggerHunger();
-        this.triggerFatigue();
+        if (this.isAlive) {
+            this.triggerHunger();
+            this.triggerFatigue();
+            this.triggerSound();
+        }
     }
 
     @Override

@@ -1,6 +1,10 @@
 package building;
 
 import java.util.ArrayList;
+import java.util.Random;
+
+import character.humanoid.Humanoid;
+import character.humanoid.PranksterImp;
 import error.Error;
 import character.Character;
 import character.creature.Creature;
@@ -25,6 +29,25 @@ public class Enclosure extends Building {
             str = this.getPresent().get(i).getClass().toString();
         }
         return str;
+    }
+
+    @Override
+    public void triggerBuildingEvent(Character character) {
+        Random random = new Random();
+        int rand;
+        if (character instanceof PranksterImp pranksterImp)
+            pranksterImp.makePrank(this);
+        else if (character.getFatigueIndicator() <= 10) {
+            character.setActive(false);
+            System.out.println("\n" + character.getName() + " est parti dormir !");
+        }
+        else if (character.getFatigueIndicator() > 70) {
+            rand = random.nextInt(1,5);
+            if (rand == 1) {
+                character.setActive(true);
+                System.out.println("\n" + character.getName() + " s'est réveillé !");
+            }
+        }
     }
 
     @Override

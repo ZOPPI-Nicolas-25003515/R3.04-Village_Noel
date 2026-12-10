@@ -7,17 +7,15 @@ public class PranksterImp extends Imp{
 
     private final Imp normalForm;
 
-    public PranksterImp(String name, String gender, int age,Prank.PrankType favoritePrank,Imp normalForm) {
-        super(name, gender, age,favoritePrank);
+    public PranksterImp(String name, Gender gender, int age, Imp normalForm) {
+        super(name, gender, age);
         this.normalForm = normalForm;
     }
 
-    public PranksterImp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator,Prank.PrankType favoritePrank,Imp normalForm) {
-        super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator,favoritePrank);
+    public PranksterImp(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator, Imp normalForm) {
+        super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
         this.normalForm = normalForm;
     }
-
-
 
     public Imp getNormalForm() {
         return normalForm;

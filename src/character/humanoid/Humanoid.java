@@ -5,11 +5,11 @@ import building.Cottage;
 
 public class Humanoid extends Character {
 
-    public Humanoid(String name, String gender, int age) {
+    public Humanoid(String name, Gender gender, int age) {
         super(name, gender, age);
     }
 
-    public Humanoid(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Humanoid(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 

@@ -1,5 +1,7 @@
 package character.humanoid;
 
+import building.PlayingArea;
+import building.ToyShop;
 import character.Worker;
 import character.Fun;
 import building.WorkShop;
@@ -19,19 +21,13 @@ public class Imp extends Humanoid implements Worker,Fun {
 
     private PranksterImp pranksterForm;
 
-    public Imp(String name, String gender, int age, Prank.PrankType favoritePrank) {
+    public Imp(String name, Gender gender, int age) {
         super(name, gender, age);
-        this.setInventoryCapacity(2);
-        this.favoritePrank = favoritePrank;
     }
 
-    public Imp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator, Prank.PrankType favoritePrank) {
+    public Imp(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
-        this.setInventoryCapacity(2);
-        this.favoritePrank = favoritePrank;
     }
-
-
 
     public boolean isWorking() {
         return isWorking;
@@ -53,9 +49,11 @@ public class Imp extends Humanoid implements Worker,Fun {
 
     public void setWorking(boolean working) {
         isWorking = working;
+        if (working) this.setChilling(false);
     }
     public void setChilling(boolean chilling) {
         isChilling = chilling;
+        if (chilling) this.setWorking(false);
     }
     public void setFavoritePrank(Prank.PrankType favoritePrank) { this.favoritePrank = favoritePrank;}
 
@@ -76,7 +74,7 @@ public class Imp extends Humanoid implements Worker,Fun {
 
 
     public void haveFun(Building building) {
-        //if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
+        if (building instanceof ToyShop || building instanceof PlayingArea) this.setChilling(true);
     }
 
     public void stopHavingFun() {
@@ -100,7 +98,105 @@ public class Imp extends Humanoid implements Worker,Fun {
         }
         else {
             random = rand.nextInt(1,12);
-            if (random == 1) this.pranksterForm = new PranksterImp(this.getName(), this.getGender(), this.getAge(), this.getFatigueIndicator(), this.getHungerIndicator(), this.getChristmasIndicator(),this.getFavoritePrank(),this);
+            if (random == 1) this.pranksterForm = new PranksterImp(this.getName(),this.getGender(),this.getAge(),this);
         }
     }
+
+    @Override
+    public void triggerFatigue() {
+        Random rand = new Random();
+        int random;
+        if (this.getFatigueIndicator() == 0) {
+            this.setActive(false);
+            this.setChristmasIndicator(this.getChristmasIndicator() - 15);
+            System.out.println("\n" + this.getName() + " s'est effondré de fatigue !");
+        }
+        else if (!this.isActive()) {
+                random = rand.nextInt(1,2);
+                if (random == 2) {
+                    random = rand.nextInt(5, 10);
+                    this.setFatigueIndicator(this.getFatigueIndicator() + random);
+            }
+        }
+        else {
+            if (this.isChilling) {
+                random = rand.nextInt(1,2);
+                if (random == 2) {
+                    random = rand.nextInt(3, 10);
+                    this.setFatigueIndicator(this.getFatigueIndicator() - random);
+                }
+            }
+            else if (this.isWorking) {
+                random = rand.nextInt(1,2);
+                if (random == 2) {
+                    random = rand.nextInt(5, 15);
+                    this.setFatigueIndicator(this.getFatigueIndicator() - random);
+                }
+            }
+            else {
+                random = rand.nextInt(1,3);
+                if (random == 3) {
+                    random = rand.nextInt(1, 5);
+                    this.setFatigueIndicator(this.getFatigueIndicator() - random);
+                }
+            }
+        }
+    }
+
+    public void triggerChristmas() {
+        Random rand = new Random();
+        int random;
+        if (isWorking()) {
+            random = rand.nextInt(1,4);
+            this.setFatigueIndicator(this.getFatigueIndicator() + random);
+        }
+        else if (isChilling()) {
+            random = rand.nextInt(3,8);
+            this.setFatigueIndicator(this.getFatigueIndicator() + random);
+        }
+    }
+
+    public void triggerAction() {
+        Random rand = new Random();
+        int random;
+        if (!isWorking()) {
+            random = rand.nextInt(1,8);
+            if (random == 1) {
+                this.setWorking(true);
+            }
+
+        }
+        else {
+            random = rand.nextInt(1,5);
+            if (random == 1) {
+                this.setWorking(false);
+            }
+        }
+        if (!isChilling()) {
+            random = rand.nextInt(1,8);
+            if (random == 1) {
+                this.setChilling(true);
+            }
+
+        }
+        else {
+            random = rand.nextInt(1,5);
+            if (random == 1) {
+                this.setChilling(false);
+            }
+        }
+    }
+
+    @Override
+    public void updateCharacter() {
+        if (this.isAlive()) {
+            this.triggerHunger();
+            this.triggerFatigue();
+            this.triggerSound();
+            this.triggerTransform();
+            this.triggerChristmas();
+            this.triggerAction();
+        }
+    }
+
 }

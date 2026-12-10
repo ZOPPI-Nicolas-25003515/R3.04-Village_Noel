@@ -1,5 +1,9 @@
 package building;
 
+import character.Character;
+import character.creature.Creature;
+import character.humanoid.PranksterImp;
+
 import java.util.Random;
 
 public class PlayingArea extends Building {
@@ -23,4 +27,21 @@ public class PlayingArea extends Building {
             this.setState(Building.Cleanliness.BAD);
         }
     }
+
+    @Override
+    public void triggerBuildingEvent(Character character) {
+        Random random = new Random();
+        int rand;
+        if (character instanceof PranksterImp pranksterImp)
+            pranksterImp.makePrank(this);
+        if (!character.isActive() && character.getFatigueIndicator() > 70) {
+            rand = random.nextInt(1,5);
+            if (rand == 1) {
+                character.setActive(true);
+                System.out.println("\n" + character.getName() + " s'est réveillé !");
+            }
+        }
+        rand = random.nextInt(1,8);
+        character.setChristmasIndicator(character.getChristmasIndicator() + rand);
+        }
 }

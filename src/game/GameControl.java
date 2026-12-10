@@ -3,6 +3,7 @@ package game;
 import building.Building;
 import building.Graveyard;
 import character.Character;
+import christmasVillage.ChristmasVillage;
 import santaClaus.SantaClaus;
 import strategy.Strategy;
 
@@ -12,19 +13,17 @@ import java.util.Objects;
 import java.util.Scanner;
 
 public class GameControl implements Runnable{
-    private final SantaClaus santaClaus;
-    private ArrayList<Building> buildings;
+    private ChristmasVillage village;
 
 
-    public GameControl(SantaClaus santaClaus, ArrayList<Building> buildings) {
-        this.santaClaus = santaClaus;
-        this.buildings = buildings;
+    public GameControl(ChristmasVillage village) {
+        this.village = village;
     }
 
     public Building searchBuilding(String name) throws ClassNotFoundException {
-        for (int i = 0; i<buildings.size(); ++i) {
-            if (name .equals(buildings.get(i).getName())){
-                return buildings.get(i);
+        for (int i = 0; i<village.getBuildings().size(); ++i) {
+            if (name .equals(village.getBuildings().get(i).getName())){
+                return village.getBuildings().get(i);
             }
         }
         throw new ClassNotFoundException();
@@ -85,7 +84,7 @@ public class GameControl implements Runnable{
                             in = scanner.nextLine();
                             try {
                                 bEnd = searchBuilding(in);
-                                santaClaus.moveCharacterInside(c,bStart,bEnd);
+                                village.getSantaClaus().moveCharacterInside(c,bStart,bEnd);
                             }
                             catch (ClassNotFoundException e) {
                                 System.out.println("\nAucun bâtiment ne correspond à l'entrée.");
@@ -101,7 +100,7 @@ public class GameControl implements Runnable{
                     break;
                 }
                 if (Objects.equals(in, "4")) {
-                    System.out.println(buildings.toString());
+                    System.out.println(village.getBuildings().toString());
                     break;
                 }
                 if (Objects.equals(in, "5")) break;

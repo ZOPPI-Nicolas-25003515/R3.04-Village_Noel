@@ -1,21 +1,18 @@
 package game;
 
 import building.Building;
+import christmasVillage.ChristmasVillage;
 import santaClaus.SantaClaus;
 import building.Graveyard;
 
 import java.util.ArrayList;
 
 public class Simulation implements Runnable{
-    private final ArrayList<Building> buildings;
-    private final SantaClaus santaClaus;
-    private final Graveyard graveyard;
+    private final ChristmasVillage village;
     private int time = 0;
 
-    public Simulation( ArrayList<Building> buildings,SantaClaus santaClaus, Graveyard graveyard) {
-        this.santaClaus = santaClaus;
-        this.graveyard = graveyard;
-        this.buildings = buildings;
+    public Simulation(ChristmasVillage village) {
+        this.village = village;
     }
 
     public int getTime() {
@@ -24,12 +21,12 @@ public class Simulation implements Runnable{
 
     public void checkGame() {
         int c = 0;
-        for (int i = 0; i < this.buildings.size(); ++i) {
-            for (int j = 0; j < this.buildings.get(i).getPresent().size(); ++j) {
-                c += this.buildings.get(i).getPresent().get(j).getChristmasIndicator();
+        for (int i = 0; i < this.village.getBuildings().size(); ++i) {
+            for (int j = 0; j < this.village.getBuildings().get(i).getPresent().size(); ++j) {
+                c += this.village.getBuildings().get(i).getPresent().get(j).getChristmasIndicator();
             }
         }
-        if (c >= 250) {
+        if (c >= 500) {
             System.out.println("\nVous avez gagné la partie !");
             System.exit(0);
         }
@@ -47,8 +44,8 @@ public class Simulation implements Runnable{
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
-            for (int i = 0; i < buildings.size(); ++i) {
-                buildings.get(i).updateBuilding(graveyard,santaClaus);
+            for (int i = 0; i < village.getBuildings().size(); ++i) {
+                village.getBuildings().get(i).updateBuilding(village);
             }
             this.checkGame();
             ++this.time;

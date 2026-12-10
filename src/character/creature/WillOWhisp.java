@@ -2,17 +2,13 @@ package character.creature;
 
 public class WillOWhisp extends Creature {
 
-    public WillOWhisp(String name, String gender, int age) {
+    public WillOWhisp(String name, Gender gender, int age) {
         super(name, gender, age);
-        this.setInventoryCapacity(0);
     }
 
-    public WillOWhisp(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public WillOWhisp(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
-        this.setInventoryCapacity(0);
     }
-
-
 
     @Override
     public String toString() {

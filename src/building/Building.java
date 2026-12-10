@@ -5,6 +5,8 @@ import character.humanoid.PranksterImp;
 import character.Character;
 import java.util.ArrayList;
 import java.util.Random;
+
+import christmasVillage.ChristmasVillage;
 import santaClaus.SantaClaus;
 import error.Error;
 
@@ -87,10 +89,10 @@ public abstract class Building{
 
     public String maintenance(){
         if (state == Cleanliness.CLEAN){
-            return "Etat du bâtiment: CLEAN";
+            return "Etat du bâtiment : propre";
         } else{
             if (nbPresent == 0){
-                return "Netoyage fini" + '\n' + "Etat du batiment: CLEAN";
+                return "Netoyage fini !" + '\n' + "Etat du batiment: propre";
             }else{
                 return "Nettoyage impossible, personne(s) presente(s)\";";
             }
@@ -120,10 +122,10 @@ public abstract class Building{
         int random;
         for (int i = 0; i < this.getPresent().size(); ++i) {
             if (this.getPresent().get(i) instanceof Humanoid humanoid && humanoid.isAlive()) {
-                //if (humanoid.isNoisy()) random = rand.nextInt(1, 17);
-                //else
+                if (humanoid.isNoisy()) random = rand.nextInt(1, 17);
+                else
                 if (!humanoid.isActive()) random = rand.nextInt(1, 30);
-                else random = rand.nextInt(1, 50);
+                else random = rand.nextInt(1, 2);
                 if (random == 1)
                     creature.devoure(humanoid, this);
             }
@@ -133,6 +135,15 @@ public abstract class Building{
     public void triggerBuildingEvent(Character character) {
         if (character instanceof PranksterImp pranksterImp)
             pranksterImp.makePrank(this);
+        Random random = new Random();
+        int rand;
+        if (!character.isActive() && character.getFatigueIndicator() > 70) {
+            rand = random.nextInt(1,5);
+            if (rand == 1) {
+                character.setActive(true);
+                System.out.println("\n" + character.getName() + " s'est réveillé !");
+            }
+        }
     }
 
     public void triggerDirtying () {
@@ -153,18 +164,17 @@ public abstract class Building{
         this.setNbPresent(getNbPresent()+1);
     }
 
-    public void updateBuilding(Graveyard graveyard,SantaClaus santaClaus) {
+    public void updateBuilding(ChristmasVillage village) {
         for (int i = 0; i < this.getPresent().size(); ++i) {
             if (this.getPresent().get(i) instanceof Creature creature) {
                 this.triggerFuneraryEncounter(creature);
             }
         }
-        this.removeDead(santaClaus,graveyard);
+        this.removeDead(village.getSantaClaus(),village.getGraveyard());
         for (int i = 0; i < this.getPresent().size(); ++i) {
             this.triggerBuildingEvent(this.getPresent().get(i));
             this.getPresent().get(i).updateCharacter();
         }
         this.triggerDirtying();
-
     }
 }

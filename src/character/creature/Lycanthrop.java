@@ -2,11 +2,11 @@ package character.creature;
 
 public class Lycanthrop extends Creature {
 
-    public Lycanthrop(String name, String gender, int age) {
+    public Lycanthrop(String name, Gender gender, int age) {
         super(name, gender, age);
     }
 
-    public Lycanthrop(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Lycanthrop(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
     }
 

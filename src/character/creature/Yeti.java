@@ -6,17 +6,13 @@ import character.Character;
 
 public class Yeti extends Creature{
 
-    public Yeti(String name, String gender, int age) {
+    public Yeti(String name, Gender gender, int age) {
         super(name, gender, age);
-        this.setInventoryCapacity(7);
     }
 
-    public Yeti(String name, String gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
+    public Yeti(String name, Gender gender, int age, int fatigueIndicator, int hungerIndicator, int christmasIndicator) {
         super(name, gender, age, fatigueIndicator, hungerIndicator, christmasIndicator);
-        this.setInventoryCapacity(7);
     }
-
-
 
     @Override
     public String toString() {
