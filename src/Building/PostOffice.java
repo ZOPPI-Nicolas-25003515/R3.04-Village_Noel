@@ -1,9 +1,10 @@
-package Building;
+package building;
 
-import Error.Error;
+import character.Character;
+import character.creature.Creature;
+import error.Error;
+
 import java.util.ArrayList;
-import Character.Character;
-import Character.Creature.Creature;
 
 public class PostOffice extends Building {
     

@@ -1,4 +1,4 @@
-package Character;
+package character;
 import Area.Area;
 
 public interface Worker {

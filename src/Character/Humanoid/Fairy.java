@@ -1,4 +1,4 @@
-package Character.Humanoid;
+package character.humanoid;
 
 public class Fairy extends Humanoid{
 

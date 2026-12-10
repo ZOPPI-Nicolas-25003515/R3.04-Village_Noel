@@ -1,7 +1,7 @@
-package Character;
-import Food.Food;
-
+package character;
 import java.util.ArrayList;
+
+import food.Food;
 
 
 public abstract class Character {

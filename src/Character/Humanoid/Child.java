@@ -1,8 +1,8 @@
-package Character.Humanoid;
+package character.humanoid;
 import Area.Area;
-import Character.Fun;
-import Building.ToyShop;
-import Building.PlayingArea;
+import building.PlayingArea;
+import building.ToyShop;
+import character.Fun;
 
 public class Child extends Humanoid implements Fun {
     private boolean isChilling = false;
@@ -66,7 +66,7 @@ public class Child extends Humanoid implements Fun {
 
     /**    (non-Javadoc)
      * Affiche si l'enfant est en trainde s'amuser.
-     * @see Character.Fun#haveFun(Area)
+     * @see character.Fun#haveFun(Area)
      */
     public void haveFun(Area area) {
         if (area instanceof ToyShop || area instanceof PlayingArea) this.setChilling(true);
@@ -74,7 +74,7 @@ public class Child extends Humanoid implements Fun {
 
     /**    (non-Javadoc)
      * Fait en sorte que l'enfant arrete de s'amuser.
-     * @see Character.Fun#stopHavingFun()
+     * @see character.Fun#stopHavingFun()
      */
     public void stopHavingFun() {
         this.setChilling(false);

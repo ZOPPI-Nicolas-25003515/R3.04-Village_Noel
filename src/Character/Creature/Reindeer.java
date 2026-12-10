@@ -1,4 +1,4 @@
-package Character.Creature;
+package character.creature;
 
 public class Reindeer extends Creature {
     

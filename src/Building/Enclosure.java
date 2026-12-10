@@ -1,9 +1,10 @@
-package Building;
+package building;
 
 import java.util.ArrayList;
-import Error.Error;
-import Character.Character;
-import Character.Creature.Creature;
+
+import character.Character;
+import character.creature.Creature;
+import error.Error;
 
 public class Enclosure extends Building {
     

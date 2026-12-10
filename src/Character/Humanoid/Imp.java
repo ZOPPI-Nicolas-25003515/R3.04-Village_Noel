@@ -1,8 +1,8 @@
-package Character.Humanoid;
+package character.humanoid;
 import Area.Area;
-import Character.Worker;
-import Character.Fun;
-import Building.WorkShop;
+import building.WorkShop;
+import character.Fun;
+import character.Worker;
 
 public class Imp extends Humanoid implements Worker,Fun {
     private boolean isWorking = false;

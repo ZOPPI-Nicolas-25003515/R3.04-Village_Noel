@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 public class Confectionery extends Building{
 

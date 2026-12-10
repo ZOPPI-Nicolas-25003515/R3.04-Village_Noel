@@ -1,5 +1,5 @@
-package Character.Creature;
-import Character.Character;
+package character.creature;
+import character.Character;
 
 public abstract class Creature extends Character {
 

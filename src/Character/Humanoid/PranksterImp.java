@@ -1,7 +1,7 @@
-package Character.Humanoid;
+package character.humanoid;
 
 import Area.Area;
-import Prank.Prank;
+import prank.Prank;
 
 public class PranksterImp extends Imp{
 

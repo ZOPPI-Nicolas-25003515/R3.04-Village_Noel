@@ -1,4 +1,4 @@
-package Character.Creature;
+package character.creature;
 
 public class WillOWhisp extends Creature {
 

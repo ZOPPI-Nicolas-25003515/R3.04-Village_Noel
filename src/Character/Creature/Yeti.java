@@ -1,7 +1,7 @@
-package Character.Creature;
+package character.creature;
 
 import Area.Area;
-import Character.Character;
+import character.Character;
 
 public class Yeti extends Creature{
 

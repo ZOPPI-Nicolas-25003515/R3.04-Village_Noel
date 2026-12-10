@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 public class SantaHouse extends Building {
 

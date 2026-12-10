@@ -1,4 +1,4 @@
-package Building;
+package building;
 
 import java.time.LocalTime;
 

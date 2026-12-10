@@ -1,7 +1,7 @@
-package Character.Humanoid;
-import Character.Worker;
+package character.humanoid;
+import building.PostOffice;
+import character.Worker;
 import Area.Area;
-import Building.PostOffice;
 
 
 public class ElfPostMan extends Humanoid implements Worker {
@@ -67,7 +67,7 @@ public class ElfPostMan extends Humanoid implements Worker {
 
     /**    (non-Javadoc)
      * Met l'elf postier au travail.
-     * @see Character.Worker#work(Area)
+     * @see character.Worker#work(Area)
      */
     public void work(Area area) {
         if (area instanceof PostOffice) this.setWorking(true);
@@ -75,7 +75,7 @@ public class ElfPostMan extends Humanoid implements Worker {
 
     /**    (non-Javadoc)
      * Met l'elf au repos.
-     * @see Character.Worker#stopWork()
+     * @see character.Worker#stopWork()
      */
     public void stopWork() {
         this.setWorking(false);

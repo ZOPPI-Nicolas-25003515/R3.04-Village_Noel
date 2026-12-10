@@ -1,8 +1,9 @@
-package Building;
+package building;
 
 import java.util.ArrayList;
-import Error.Error;
-import Character.Character;
+
+import character.Character;
+import error.Error;
 
 public class Building{
     private int capacity;

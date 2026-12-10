@@ -1,6 +1,6 @@
-package Character.Creature;
-import Character.Humanoid.Humanoid;
+package character.creature;
 import Area.Area;
+import character.humanoid.Humanoid;
 
 public class Lycanthrop extends Creature {
 

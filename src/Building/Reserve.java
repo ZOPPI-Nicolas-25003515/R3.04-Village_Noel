@@ -1,7 +1,7 @@
-package Building;
+package building;
 
-import Error.Error;
-import Character.Character;
+import character.Character;
+import error.Error;
 
 public class Reserve extends Building {
     
